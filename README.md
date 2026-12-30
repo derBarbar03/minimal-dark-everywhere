@@ -2,6 +2,13 @@
 
 Minimal Dark, das Steam-Theme von SaiyajinK, für weitere Programme.
 
+## Steam
+
+Im Ordner `steam/` liegt ein Quick-CSS-Block für [Millennium](https://steambrew.app), der das Original-Theme
+[Minimal Dark for Steam](https://github.com/SaiyajinK/Minimal-Dark-for-Steam) ergänzt: Beim Hover verschiebt
+sich in Topbar und Einstellungen nichts mehr, und der Schließen-Knopf reicht bis in die Fensterecke. Details
+in [`steam/README.md`](steam/README.md).
+
 ## Windows 11 Datei-Explorer
 
 Drei Teile für [Windhawk](https://windhawk.net), im Ordner `explorer/`:
