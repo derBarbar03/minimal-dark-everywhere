@@ -1091,7 +1091,32 @@ body,
 .markup_ku1OHH pre { border: 1px solid var(--md-border) !important; border-radius: var(--md-radius) !important; }
 
 /* Reaktionen */
-.reaction_MmKct8 { border-width: 1px !important; border-radius: var(--md-radius) !important; transition: var(--md-transition) !important; }
+/* Reaktionen und der Knopf zum Hinzufügen als Kästen mit Linie #262626. Bei
+ * Hover Rahmen und Zahl im Akzent, eigene Reaktion wie ausgewählt: #191919 mit
+ * Rahmen und Zahl im Akzent. Die Variablen allein kamen nicht an. */
+:is(.reaction_MmKct8, .reactionBtn_MmKct8) {
+  box-sizing: border-box !important;
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  color: var(--md-text) !important;
+  transition: var(--md-transition) !important;
+}
+.reaction_MmKct8 .reactionInner_MmKct8 { background: transparent !important; box-shadow: none !important; }
+.reaction_MmKct8 .reactionCount_MmKct8 { color: inherit !important; }
+.reactionBtn_MmKct8 { color: var(--md-icon) !important; }
+.reactionBtn_MmKct8 :is(svg, .icon_MmKct8) { color: inherit !important; }
+.reaction_MmKct8.reactionMe_MmKct8 {
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+:is(.reaction_MmKct8:not(.reactionReadOnly_MmKct8), .reactionBtn_MmKct8):hover {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
 
 
 /* 8. Mitgliederliste und Benutzerfeld ====================================== */
