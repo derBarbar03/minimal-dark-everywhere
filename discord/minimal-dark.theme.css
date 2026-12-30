@@ -673,20 +673,21 @@ body,
 .interactive_zln_tS.interactiveSelected_zln_tS,
 .interactive_zln_tS.interactiveSelected_zln_tS * { color: var(--md-accent) !important; }
 
-/* Kategorien: gleiche Fläche wie der Rest, darunter eine Linie im Akzent über
- * die ganze Zeile. Schrift grau, bei Hover im Akzent. */
-.mainContent_yOdhm_ {
-  background: transparent !important;
-  border: none !important;
-}
+/* Kategorien: gleiche Fläche wie der Rest. Unter dem Namen eine Linie im
+ * Akzent, genau so breit wie der Text, wie beim aktiven Reiter in Steam.
+ * Schrift grau, bei Hover im Akzent. */
+.mainContent_yOdhm_,
 .containerDefault_yOdhm_ .wrapper_yOdhm_ {
   background: transparent !important;
   border: none !important;
-  box-shadow: inset 0 -1px 0 var(--md-accent) !important;
+  box-shadow: none !important;
 }
 .mainContent_yOdhm_ .name_yOdhm_ {
   color: var(--md-text-soft) !important;
   font-size: 12px !important;
+  text-decoration: underline 1px var(--md-accent) !important;
+  text-underline-offset: 4px !important;
+  text-decoration-skip-ink: none !important;
   transition: var(--md-transition) !important;
 }
 .mainContent_yOdhm_ .icon_yOdhm_ { color: var(--md-icon) !important; transition: var(--md-transition) !important; }
