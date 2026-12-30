@@ -587,8 +587,13 @@ body,
 }
 .listItem_rwEpIL:hover .childWrapper_JJ-hgR { background: var(--md-surface) !important; }
 .item__o8_Xq { background: var(--md-accent) !important; }
-/* Badge für Stream und Sprachkanal am Server-Icon */
-.iconBadge_rwEpIL.isCurrentUserConnected_rwEpIL { background-color: var(--md-running) !important; }
+/* Badge für Stream und Sprachkanal am Server-Icon: graue Fläche, Icon in der
+ * Statusfarbe wie die Hauptaktion in Steam */
+.iconBadge_rwEpIL { background-color: var(--md-hover) !important; color: var(--md-icon) !important; }
+.iconBadge_rwEpIL.isCurrentUserConnected_rwEpIL { color: var(--md-running) !important; }
+.iconBadge_rwEpIL svg { color: inherit !important; }
+.iconBadge_rwEpIL svg [fill]:not([fill="none"]) { fill: currentColor !important; }
+.iconBadge_rwEpIL svg [stroke]:not([stroke="none"]) { stroke: currentColor !important; }
 .folderGroupBackground_RTMSuZ {
   background: transparent !important;
   border: 1px solid var(--md-border) !important;
@@ -842,7 +847,9 @@ body,
 .message_SY_P2T.selected_SY_P2T { background-image: var(--md-fade) !important; }
 .mentioned_SY_P2T::before { background: var(--md-accent) !important; }
 .replying_SY_P2T::before { background: var(--md-text-muted) !important; }
-.divider_4TfzT5 { border-color: var(--md-red) !important; }
+/* Datumslinien im Akzent, nur die Linie für ungelesene Nachrichten rot */
+.divider_4TfzT5 { border-color: var(--md-accent) !important; }
+.divider_4TfzT5.isUnread_4TfzT5 { border-color: var(--md-red) !important; }
 
 /* Eingabe: Fläche #262626, Rahmen bei Hover und Fokus rundum im Akzent */
 .channelTextArea_z_gUBg {
@@ -927,6 +934,21 @@ body,
 .button_Y-8oZW.redGlow_Y-8oZW { color: var(--md-red) !important; }
 .button_Y-8oZW.redGlow_Y-8oZW:hover { border-color: var(--md-red) !important; color: var(--md-red) !important; }
 .accountPopoutButton_g6VwXp { border-radius: var(--md-radius) !important; transition: var(--md-transition) !important; }
+/* Mikrofon und Kopfhörer mit Pfeil fürs Menü: ein Kasten ohne Lücke, beide
+ * teilen sich die Linie in der Mitte */
+.audioButtonParent_gKpIZP { gap: 0 !important; }
+.audioButtonParent_gKpIZP .audioButtonWithMenu_gKpIZP {
+  margin-right: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.audioButtonParent_gKpIZP .buttonChevron_gKpIZP {
+  margin-left: -1px !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+.audioButtonParent_gKpIZP :is(.audioButtonWithMenu_gKpIZP, .buttonChevron_gKpIZP) { position: relative !important; }
+.audioButtonParent_gKpIZP :is(.audioButtonWithMenu_gKpIZP, .buttonChevron_gKpIZP):hover { z-index: 1 !important; }
 
 
 /* 9. Menüs, Tooltips, Popouts, Dialoge ===================================== */
