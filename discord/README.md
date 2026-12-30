@@ -6,7 +6,7 @@ Discord im Stil von Minimal Dark, dem Steam-Theme von SaiyajinK: fast schwarze F
 
 | Stelle | Aussehen |
 |---|---|
-| Titelleiste | `#191919`, 40 px hoch. Zurück, Vor, Lupe, Posteingang und Fensterknöpfe als 32-px-Kästen mit 3 px Abstand wie in Steam, Pfeile wie im Firefox-Theme, Schließen bei Hover rot und bis in die Fensterecke klickbar |
+| Titelleiste | `#191919`, 40 px hoch. Zurück, Vor, Lupe, alle Icons rechts und die Fensterknöpfe als 32-px-Kästen mit 3 px Abstand wie in Steam, Pfeile wie im Firefox-Theme, Schließen bei Hover rot und bis in die Fensterecke klickbar |
 | Spalten | Alles `#121212`, getrennt durch Linien `#262626` statt abgerundeter Panels |
 | Serverliste | Icons als Kästen mit 5 px Ecken, Auswahl nur über die Leiste links im Akzent. Stream- und Sprach-Badge grau mit Icon in Läuft-Grün `#06e39d` |
 | Kanäle, DMs, Mitglieder | Zeilen wie die Spieleliste: grau, ungelesen hell, Hover mit Ausblend-Verlauf und Text im Akzent, Auswahl im Akzent. Kategorien ohne eigene Fläche, unter dem Namen eine Linie im Akzent |

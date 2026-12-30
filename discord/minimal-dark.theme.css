@@ -470,19 +470,33 @@ body,
  * Firefox-Theme nachgemessen: 16 px, 2-px-Linie, grau, deaktiviert #2e2e2f bei
  * voll sichtbarem Kasten. Discord legt jeden Knopf in eine Hülle mit 4 px
  * Innenabstand, die fällt hier weg. */
-.backForwardButtons_nS9Yqn {
+.backForwardButtons_nS9Yqn,
+.trailing_3zSH5d {
   display: flex !important;
   align-items: center !important;
   gap: var(--md-gap) !important;
 }
-.backForwardButtons_nS9Yqn > *:not(.button_nS9Yqn),
-.backForwardButtons_nS9Yqn *:has(> .button_nS9Yqn) {
+.backForwardButtons_nS9Yqn {
+  justify-content: flex-start !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+.backForwardButtons_nS9Yqn *:not(.button_nS9Yqn):has(:is(button, [role="button"])),
+.trailing_3zSH5d *:not(.winButtons_3zSH5d, .winButtons_3zSH5d *):has(:is(button, [role="button"], a[href])) {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--md-gap) !important;
+  width: auto !important;
+  min-width: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-/* Einzelne Knöpfe links in der Titelleiste wie die Lupe, ohne die Tabs */
+.trailing_3zSH5d .winButtons_3zSH5d { padding-left: 0 !important; }
+/* Einzelne Knöpfe links und rechts in der Titelleiste wie Lupe, Posteingang
+ * und Hilfe, ohne die Tabs und die Fensterknöpfe */
 .backForwardButtons_nS9Yqn .button_nS9Yqn,
-.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.backForwardButtons_nS9Yqn *, .tabBar_lg7KTV *, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *) {
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.button_nS9Yqn, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *),
+.trailing_3zSH5d :is(button, [role="button"], a[href]):not(:has(:is(button, [role="button"], a[href]))):not(.winButtons_3zSH5d, .winButtons_3zSH5d *) {
   position: relative !important;
   box-sizing: border-box !important;
   flex: 0 0 auto !important;
@@ -501,17 +515,21 @@ body,
   transition: var(--md-transition) !important;
 }
 .backForwardButtons_nS9Yqn .button_nS9Yqn *,
-.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.backForwardButtons_nS9Yqn *, .tabBar_lg7KTV *, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *) * { opacity: 1 !important; color: inherit !important; }
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.button_nS9Yqn, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *) *,
+.trailing_3zSH5d :is(button, [role="button"], a[href]):not(:has(:is(button, [role="button"], a[href]))):not(.winButtons_3zSH5d, .winButtons_3zSH5d *) * { opacity: 1 !important; color: inherit !important; }
 .backForwardButtons_nS9Yqn .button_nS9Yqn:hover:not(.disabled_nS9Yqn, [aria-disabled="true"]),
-.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.backForwardButtons_nS9Yqn *, .tabBar_lg7KTV *, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *):not([aria-disabled="true"], :disabled):hover {
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.button_nS9Yqn, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *):not([aria-disabled="true"], :disabled):hover,
+.trailing_3zSH5d :is(button, [role="button"], a[href]):not(:has(:is(button, [role="button"], a[href]))):not(.winButtons_3zSH5d, .winButtons_3zSH5d *):not([aria-disabled="true"], :disabled):hover {
   background: var(--md-surface) !important;
   border-color: var(--md-accent) !important;
   color: var(--md-accent) !important;
 }
 .backForwardButtons_nS9Yqn .button_nS9Yqn:active:not(.disabled_nS9Yqn, [aria-disabled="true"]),
-.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.backForwardButtons_nS9Yqn *, .tabBar_lg7KTV *, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *):not([aria-disabled="true"], :disabled):active { box-shadow: var(--md-press) !important; }
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.button_nS9Yqn, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *):not([aria-disabled="true"], :disabled):active,
+.trailing_3zSH5d :is(button, [role="button"], a[href]):not(:has(:is(button, [role="button"], a[href]))):not(.winButtons_3zSH5d, .winButtons_3zSH5d *):not([aria-disabled="true"], :disabled):active { box-shadow: var(--md-press) !important; }
 .backForwardButtons_nS9Yqn .button_nS9Yqn:is(.disabled_nS9Yqn, [aria-disabled="true"]),
-.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.backForwardButtons_nS9Yqn *, .tabBar_lg7KTV *, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *):is([aria-disabled="true"], :disabled) { color: var(--md-icon-disabled) !important; }
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.button_nS9Yqn, .tab_ve0N80, .tab_ve0N80 *, .newTabButton_lg7KTV, .newTabButton_lg7KTV *):is([aria-disabled="true"], :disabled),
+.trailing_3zSH5d :is(button, [role="button"], a[href]):not(:has(:is(button, [role="button"], a[href]))):not(.winButtons_3zSH5d, .winButtons_3zSH5d *):is([aria-disabled="true"], :disabled) { color: var(--md-icon-disabled) !important; }
 /* Pfeile selbst gezeichnet, Discords Icon ist dünner und kleiner */
 .backForwardButtons_nS9Yqn .button_nS9Yqn > * { display: none !important; }
 .backForwardButtons_nS9Yqn .button_nS9Yqn::before {
