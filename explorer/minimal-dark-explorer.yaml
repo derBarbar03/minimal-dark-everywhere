@@ -1,0 +1,411 @@
+theme: ""
+backgroundTranslucentEffect: mica
+backgroundTranslucentEffectRegion: explorerFrame
+explorerFrameContainerHeight: 0
+styleConstants:
+  - hintergrund=#121212
+  - leiste=#191919
+  - flaeche=#1E1E1E
+  - linie=#262626
+  - hoverhell=#2E2E2F
+  - inhalt=#191919
+  - fensterknoepfe=107
+  - kasten=32
+  - abstand=3
+  - navhoehe=40
+  - xknopf=24
+  - navsymbol=4
+  - symbolschrift=Segoe Fluent Icons, Segoe MDL2 Assets
+  - plusx=-7
+  - plusy=0
+  - reiterhoch=-3
+  - reiterhochunten=3
+  - text=#DCDCDC
+  - eingabetext=#DFE3E6
+  - textleise=#8B929A
+  - textaus=#738B929A
+  - radius=5
+  - akzent=<SolidColorBrush Color="{ThemeResource SystemAccentColor}"/>
+  - schrift=Motiva Sans, Segoe UI Variable Text, Segoe UI
+  - uebergang=<BrushTransition Duration="0:0:0.25"/>
+controlStyles:
+  - target: FileExplorerExtensions.FileExplorerTabControl, Grid#TabContainerGrid
+    styles:
+      - Background:=<LinearGradientBrush MappingMode="Absolute" StartPoint="0,0" EndPoint="$fensterknoepfe,0"><LinearGradientBrush.RelativeTransform><ScaleTransform ScaleX="-1" CenterX="0.5"/></LinearGradientBrush.RelativeTransform><GradientStop Color="Transparent" Offset="0"/><GradientStop Color="Transparent" Offset="0.999"/><GradientStop Color="$leiste" Offset="1"/></LinearGradientBrush>
+  - target: Border#BottomBorderLine, Border#LeftBottomBorderLine, Border#RightBottomBorderLine
+    styles:
+      - Visibility=Collapsed
+  - target: TabViewItem > Grid#LayoutRoot > Canvas, Microsoft.UI.Xaml.Shapes.Path#LeftRadiusRenderArc, Microsoft.UI.Xaml.Shapes.Path#RightRadiusRenderArc, TabViewItem > Grid#LayoutRoot > Border#TabSeparator
+    styles:
+      - Visibility=Collapsed
+  - target: TabViewItem
+    styles:
+      - Margin=0,0,3,0
+  - target: TabViewItem > Grid#LayoutRoot
+    styles:
+      - Height=32
+      - VerticalAlignment=Center
+      - Margin=0,$reiterhoch,0,$reiterhochunten
+      - CornerRadius=$radius
+  - target: TabViewItem > Grid#LayoutRoot@CommonStates
+    styles:
+      - Background=$hintergrund
+      - BorderThickness=1
+      - BorderBrush=$linie
+      - BorderBrush@PointerOver:=$akzent
+      - BorderBrush@Pressed:=$akzent
+      - BorderBrush@PointerOverSelected:=$akzent
+      - BorderBrush@PressedSelected:=$akzent
+  - target: TabViewItem > Grid#LayoutRoot@CommonStates > Grid#TabContainer
+    styles:
+      - Background=Transparent
+      - Margin=12,0,12,2
+      - Padding=0
+      - BorderThickness=0,0,0,1
+      - BorderBrush=Transparent
+      - BorderBrush@Selected:=$akzent
+      - BorderBrush@PointerOverSelected:=$akzent
+      - BorderBrush@PressedSelected:=$akzent
+  - target: TabViewItem > Grid#LayoutRoot@CommonStates > Grid#TabContainer > ContentPresenter > StackPanel > TextBlock
+    styles:
+      - FontFamily=$schrift
+      - FontSize=14
+      - Foreground=$textleise
+      - Foreground@PointerOver:=$akzent
+      - Foreground@Pressed:=$akzent
+      - Foreground@Selected:=$akzent
+      - Foreground@PointerOverSelected:=$akzent
+      - Foreground@PressedSelected:=$akzent
+  - target: TabViewItem > Grid#LayoutRoot > Grid#TabContainer > Button#CloseButton
+    styles:
+      - Width=$xknopf
+      - Height=$xknopf
+      - MinWidth=0
+      - MinHeight=0
+      - Padding=0
+      - VerticalAlignment=Center
+      - CornerRadius=$radius
+  - target: TabViewItem > Grid#LayoutRoot@CommonStates > Grid#TabContainer > Button#CloseButton
+    styles:
+      - Foreground=$textleise
+      - Opacity=0
+      - Opacity@PointerOver=1
+      - Opacity@Pressed=1
+      - Opacity@PointerOverSelected=1
+      - Opacity@PressedSelected=1
+  - target: Grid#TabContainerGrid > Border > Button#AddButton
+    styles:
+      - Width=32
+      - Height=32
+      - RenderTransform:=<TranslateTransform X="$plusx" Y="$plusy"/>
+      - CornerRadius=$radius
+      - BorderThickness=1
+      - BorderBrush=$linie
+      - Background=$hintergrund
+      - Foreground=$textleise
+  - target: Grid#TabContainerGrid > Border > Button#AddButton > ContentPresenter@CommonStates, Grid#TabContainerGrid > Border > Button#AddButton > Grid@CommonStates > ContentPresenter
+    styles:
+      - BorderThickness=1
+      - CornerRadius=$radius
+      - BorderBrush=$linie
+      - BorderBrush@PointerOver:=$akzent
+      - BorderBrush@Pressed:=$akzent
+      - Background=$hintergrund
+      - Background@PointerOver=$flaeche
+      - Background@Pressed=$flaeche
+  - target: Grid#NavigationBarControlGrid
+    styles:
+      - Background=$hintergrund
+      - BorderThickness=0,1,0,0
+      - BorderBrush=$linie
+      - Margin=0,-1,0,0
+  - target: FileExplorerExtensions.CommandBarControl_Wave1 > Grid, Grid#CommandBarControlRootGrid
+    styles:
+      - Background=$hintergrund
+      - BorderThickness=0,0,0,1
+      - BorderBrush=$linie
+  - target: CommandBar#FileExplorerCommandBar, CommandBar#FileExplorerSecondaryCommandBar
+    styles:
+      - Background=Transparent
+  - target: AppBarButton#backButton, AppBarButton#forwardButton, AppBarButton#upButton, AppBarButton#refreshButton, AppBarButton#stopButton
+    styles:
+      - Width=$kasten
+      - MinWidth=0
+      - Height=$navhoehe
+      - VerticalAlignment=Center
+      - Margin=0,0,$abstand,0
+  - target: AppBarButton#backButton > Grid#Root > Grid#ContentRoot > Viewbox#ContentViewbox, AppBarButton#forwardButton > Grid#Root > Grid#ContentRoot > Viewbox#ContentViewbox, AppBarButton#upButton > Grid#Root > Grid#ContentRoot > Viewbox#ContentViewbox, AppBarButton#refreshButton > Grid#Root > Grid#ContentRoot > Viewbox#ContentViewbox, AppBarButton#stopButton > Grid#Root > Grid#ContentRoot > Viewbox#ContentViewbox
+    styles:
+      - RenderTransform:=<TranslateTransform Y="$navsymbol"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton, CommandBar#FileExplorerCommandBar > * > AppBarToggleButton
+    styles:
+      - Width=Auto
+      - MinWidth=0
+      - Margin=0,0,$abstand,0
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton > Grid#Root@ApplicationViewStates
+    styles:
+      - Width@LabelCollapsed=$kasten
+      - MinWidth@LabelCollapsed=0
+  - target: FileExplorerExtensions.NavigationBarControl > * > AppBarButton > Grid#Root > Border#AppBarButtonInnerBorder, CommandBar#FileExplorerCommandBar > * > AppBarButton > Grid#Root > Border#AppBarButtonInnerBorder, CommandBar#FileExplorerSecondaryCommandBar > * > AppBarButton > Grid#Root > Border#AppBarButtonInnerBorder
+    styles:
+      - Margin=0
+      - Height=$kasten
+      - VerticalAlignment=Center
+  - target: FileExplorerExtensions.NavigationBarControl > * > AppBarButton > Grid#Root@CommonStates > Border#AppBarButtonInnerBorder, CommandBar#FileExplorerCommandBar > * > AppBarButton > Grid#Root@CommonStates > Border#AppBarButtonInnerBorder, CommandBar#FileExplorerSecondaryCommandBar > * > AppBarButton > Grid#Root@CommonStates > Border#AppBarButtonInnerBorder
+    styles:
+      - CornerRadius=$radius
+      - BackgroundTransition:=$uebergang
+      - BorderThickness@Normal=1
+      - BorderThickness@PointerOver=1
+      - BorderThickness@Pressed=1
+      - BorderThickness@Disabled=1
+      - Background@Normal=$hintergrund
+      - Background@PointerOver=$flaeche
+      - Background@Pressed=$flaeche
+      - Background@Disabled=$hintergrund
+      - BorderBrush@Normal=$linie
+      - BorderBrush@PointerOver:=$akzent
+      - BorderBrush@Pressed:=$akzent
+      - BorderBrush@Disabled=$linie
+  - target: FileExplorerExtensions.NavigationBarControl > * > AppBarButton > Grid#Root@CommonStates > * > ContentPresenter#Content, CommandBar#FileExplorerCommandBar > * > AppBarButton > Grid#Root@CommonStates > * > ContentPresenter#Content, CommandBar#FileExplorerSecondaryCommandBar > * > AppBarButton > Grid#Root@CommonStates > * > ContentPresenter#Content
+    styles:
+      - Foreground@Normal=$textleise
+      - Foreground@PointerOver:=$akzent
+      - Foreground@Pressed:=$akzent
+      - Foreground@Disabled=$hoverhell
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton > Grid#Root@CommonStates > * > TextBlock#TextLabel, CommandBar#FileExplorerSecondaryCommandBar > * > AppBarButton > Grid#Root@CommonStates > * > TextBlock#TextLabel
+    styles:
+      - Foreground@Normal=$textleise
+      - Foreground@PointerOver:=$akzent
+      - Foreground@Pressed:=$akzent
+      - Foreground@Disabled=$textaus
+  - target: CommandBar#FileExplorerSecondaryCommandBar > * > AppBarToggleButton > Grid#Root@CommonStates > Border#AppBarToggleButtonInnerBorder
+    styles:
+      - CornerRadius=$radius
+      - BackgroundTransition:=$uebergang
+      - BorderThickness@Normal=1
+      - BorderThickness@PointerOver=1
+      - BorderThickness@Pressed=1
+      - BorderThickness@Checked=1
+      - BorderThickness@CheckedPointerOver=1
+      - BorderThickness@CheckedPressed=1
+      - Background@Normal=$hintergrund
+      - Background@PointerOver=$flaeche
+      - Background@Pressed=$flaeche
+      - Background@Checked=$leiste
+      - Background@CheckedPointerOver=$flaeche
+      - Background@CheckedPressed=$flaeche
+      - BorderBrush@Normal=$linie
+      - BorderBrush@PointerOver:=$akzent
+      - BorderBrush@Pressed:=$akzent
+      - BorderBrush@Checked:=$akzent
+      - BorderBrush@CheckedPointerOver:=$akzent
+      - BorderBrush@CheckedPressed:=$akzent
+  - target: CommandBar#FileExplorerCommandBar > Grid#LayoutRoot > Grid#ContentRoot > Button#MoreButton
+    styles:
+      - Width=$kasten
+      - Height=$kasten
+      - MinWidth=0
+      - MinHeight=0
+      - Padding=0
+      - Margin=0
+      - VerticalAlignment=Center
+      - CornerRadius=$radius
+      - BorderThickness=0
+      - Background=Transparent
+      - Foreground=$textleise
+  - target: CommandBar#FileExplorerCommandBar > Grid#LayoutRoot > Grid#ContentRoot > Button#MoreButton > Grid@CommonStates
+    styles:
+      - BorderThickness=1
+      - CornerRadius=$radius
+      - BorderBrush=$linie
+      - BorderBrush@PointerOver:=$akzent
+      - BorderBrush@Pressed:=$akzent
+      - Background=$hintergrund
+      - Background@PointerOver=$flaeche
+      - Background@Pressed=$flaeche
+  - target: CommandBar#FileExplorerCommandBar > Grid#LayoutRoot > Grid#ContentRoot > Button#MoreButton > Grid > Border, CommandBar#FileExplorerCommandBar > Grid#LayoutRoot > Grid#ContentRoot > Button#MoreButton > Grid > ContentPresenter, CommandBar#FileExplorerCommandBar > Grid#LayoutRoot > Grid#ContentRoot > Button#MoreButton > Grid > Grid
+    styles:
+      - Background=Transparent
+      - BorderThickness=0
+      - Margin=0
+      - Padding=0
+      - Width=Auto
+      - Height=Auto
+      - HorizontalAlignment=Stretch
+      - VerticalAlignment=Stretch
+  - target: CommandBar#FileExplorerCommandBar > Grid#LayoutRoot > Grid#ContentRoot > Button#MoreButton > * > FontIcon
+    styles:
+      - Margin=0
+      - HorizontalAlignment=Center
+      - VerticalAlignment=Center
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Neu], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Neu]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE710;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Ausschneiden], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Ausschneiden]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE8C6;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Kopieren], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Kopieren]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE8C8;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Einfügen], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Einfügen]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE77F;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Umbenennen], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Umbenennen]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE8AC;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Teilen], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Teilen], CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Freigeben], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Freigeben], CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Freigabe], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Freigabe]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE72D;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Löschen], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Löschen]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE74D;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Anzeigen], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Anzeigen]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE8FD;"/>
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarButton[Label=Filter], CommandBar#FileExplorerCommandBar > * > AppBarButton[ToolTipService.ToolTip=Filter]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE71C;"/>
+  - target: AppBarButton#SortAndGroupButton
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE8CB;"/>
+  - target: CommandBar#FileExplorerSecondaryCommandBar > * > AppBarToggleButton[Label=Details], CommandBar#FileExplorerSecondaryCommandBar > * > AppBarButton[Label=Details]
+    styles:
+      - Icon:=<FontIcon FontFamily="$symbolschrift" Glyph="&#xE8A0;"/>
+  - target: CommandBar#FileExplorerSecondaryCommandBar > * > AppBarToggleButton > Grid#Root@CommonStates > * > ContentPresenter#Content
+    styles:
+      - Foreground@Normal=$textleise
+      - Foreground@PointerOver:=$akzent
+      - Foreground@Pressed:=$akzent
+      - Foreground@Disabled=$hoverhell
+      - Foreground@Checked:=$akzent
+      - Foreground@CheckedPointerOver:=$akzent
+      - Foreground@CheckedPressed:=$akzent
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarSeparator
+    styles:
+      - Foreground:=$akzent
+      - Width=1
+      - MinWidth=0
+      - Padding=0
+      - Margin=0,0,$abstand,0
+  - target: CommandBar#FileExplorerCommandBar > * > AppBarSeparator > * > Rectangle
+    styles:
+      - Margin=0
+      - Height=$kasten
+      - VerticalAlignment=Center
+  - target: Grid#FileExplorerAddressBarGrid, AutoSuggestBox#FileExplorerSearchBox
+    styles:
+      - Height=32
+  - target: FileExplorerExtensions.AddressBarControl > Grid#PART_LayoutRoot
+    styles:
+      - Background=$linie
+      - CornerRadius=$radius
+      - BorderThickness=0
+  - target: FileExplorerExtensions.AddressBarControl > Grid#PART_LayoutRoot > Grid#NormalModeGrid
+    styles:
+      - Background=Transparent
+      - BorderThickness=0
+  - target: AutoSuggestBox#FileExplorerSearchBox > Grid#LayoutRoot > TextBox#TextBox, AutoSuggestBox#PART_AutoSuggestBox > Grid#LayoutRoot > TextBox#TextBox
+    styles:
+      - CornerRadius=$radius
+      - MinHeight=0
+      - Height=$kasten
+      - VerticalAlignment=Center
+  - target: AutoSuggestBox#PART_AutoSuggestBox
+    styles:
+      - MinHeight=0
+      - Height=$kasten
+      - VerticalAlignment=Center
+  - target: AutoSuggestBox#FileExplorerSearchBox > Grid#LayoutRoot > TextBox > Grid@CommonStates > Border#BorderElement, AutoSuggestBox#PART_AutoSuggestBox > Grid#LayoutRoot > TextBox > Grid@CommonStates > Border#BorderElement
+    styles:
+      - CornerRadius=$radius
+      - BorderThickness=1
+      - BackgroundTransition:=$uebergang
+      - Background=$linie
+      - Background@PointerOver=$hoverhell
+      - Background@Focused=$leiste
+      - BorderBrush=Transparent
+      - BorderBrush@PointerOver:=$akzent
+      - BorderBrush@Focused:=$akzent
+  - target: Border#SuggestionsContainer
+    styles:
+      - Background=$linie
+      - BorderBrush=$hintergrund
+      - BorderThickness=1
+      - CornerRadius=$radius
+  - target: Grid#DetailsViewControlRootGrid
+    styles:
+      - Background=$inhalt
+      - BorderThickness=1,0,0,0
+      - BorderBrush=$linie
+  - target: StackPanel#DetailsViewThumbnail > Grid
+    styles:
+      - Background=Transparent
+  - target: Grid#HomeViewRootGrid, FileExplorerExtensions.GalleryViewControl#GalleryViewControl > Grid, FileExplorerExtensions.GalleryViewControl#GalleryViewControl > Grid > Grid#GalleryRootGrid
+    styles:
+      - Background=$inhalt
+  - target: CommandBarOverflowPresenter#SecondaryItemsControl > Grid#LayoutRoot, Microsoft.UI.Xaml.Controls.Primitives.CommandBarFlyoutCommandBar > Grid#LayoutRoot > Grid#OuterContentRoot > Grid#ContentRoot > Grid#PrimaryItemsRoot, MenuFlyoutPresenter > Border
+    styles:
+      - Background=$linie
+      - BorderBrush=$hintergrund
+      - BorderThickness=1
+      - CornerRadius=$radius
+  - target: Grid#OuterOverflowContentRootV2
+    styles:
+      - CornerRadius=$radius
+  - target: CommandBarOverflowPresenter > * > AppBarSeparator, Microsoft.UI.Xaml.Controls.Primitives.CommandBarFlyoutCommandBar > * > AppBarSeparator
+    styles:
+      - Foreground=$hintergrund
+  - target: ToolTip
+    styles:
+      - Background=$linie
+      - BorderBrush=$hintergrund
+      - BorderThickness=1
+      - CornerRadius=$radius
+      - Foreground=$text
+themeResourceVariables:
+  - AppBarButtonForeground:=<SolidColorBrush Color="$text"/>
+  - AppBarButtonForegroundPointerOver:=$akzent
+  - AppBarButtonForegroundPressed:=$akzent
+  - AppBarButtonBackgroundPointerOver:=<SolidColorBrush Color="$hintergrund"/>
+  - AppBarButtonBackgroundPressed:=<SolidColorBrush Color="$hintergrund"/>
+  - AppBarToggleButtonForegroundPointerOver:=$akzent
+  - AppBarToggleButtonForegroundPressed:=$akzent
+  - AppBarToggleButtonForegroundChecked:=$akzent
+  - TextControlForeground:=<SolidColorBrush Color="$eingabetext"/>
+  - TextControlForegroundPointerOver:=<SolidColorBrush Color="$eingabetext"/>
+  - TextControlForegroundFocused:=<SolidColorBrush Color="$eingabetext"/>
+  - TextControlPlaceholderForeground:=<SolidColorBrush Color="$textleise"/>
+  - TextControlPlaceholderForegroundPointerOver:=<SolidColorBrush Color="$textleise"/>
+  - TextControlPlaceholderForegroundFocused:=<SolidColorBrush Color="$textleise"/>
+  - TextControlButtonForeground:=$akzent
+  - TextControlButtonForegroundPointerOver:=$akzent
+  - TextControlButtonForegroundPressed:=$akzent
+  - MenuFlyoutPresenterBackground:=<SolidColorBrush Color="$linie"/>
+  - MenuFlyoutPresenterBorderBrush:=<SolidColorBrush Color="$hintergrund"/>
+  - MenuFlyoutItemForeground:=<SolidColorBrush Color="$text"/>
+  - MenuFlyoutItemBackgroundPointerOver:=<SolidColorBrush Color="$hintergrund"/>
+  - MenuFlyoutItemForegroundPointerOver:=$akzent
+  - MenuFlyoutItemBackgroundPressed:=<SolidColorBrush Color="$hintergrund"/>
+  - MenuFlyoutItemForegroundPressed:=$akzent
+  - MenuFlyoutSubItemForeground:=<SolidColorBrush Color="$text"/>
+  - MenuFlyoutSubItemBackgroundPointerOver:=<SolidColorBrush Color="$hintergrund"/>
+  - MenuFlyoutSubItemForegroundPointerOver:=$akzent
+  - MenuFlyoutSubItemBackgroundSubMenuOpened:=<SolidColorBrush Color="$hintergrund"/>
+  - MenuFlyoutSubItemForegroundSubMenuOpened:=$akzent
+  - MenuFlyoutSeparatorBackground:=<SolidColorBrush Color="$hintergrund"/>
+  - TabViewButtonForeground:=<SolidColorBrush Color="$textleise"/>
+  - TabViewButtonForegroundPointerOver:=$akzent
+  - TabViewButtonForegroundPressed:=$akzent
+  - TabViewButtonBackgroundPointerOver:=<SolidColorBrush Color="$flaeche"/>
+  - TabViewButtonBackgroundPressed:=<SolidColorBrush Color="$flaeche"/>
+  - TabViewButtonBorderBrushPointerOver:=$akzent
+  - AppBarEllipsisButtonBorderBrushPointerOver:=$akzent
+  - AppBarEllipsisButtonBorderBrushPressed:=$akzent
+  - AppBarEllipsisButtonBackgroundPointerOver:=<SolidColorBrush Color="$flaeche"/>
+  - AppBarEllipsisButtonBackgroundPressed:=<SolidColorBrush Color="$flaeche"/>
+  - TabViewButtonBorderBrushPressed:=$akzent
+  - TabViewItemHeaderCloseButtonForegroundPointerOver:=$akzent
+  - TabViewItemHeaderCloseButtonForegroundPressed:=$akzent
+  - TabViewItemHeaderCloseButtonBackgroundPointerOver:=<SolidColorBrush Color="$flaeche"/>
+  - TabViewItemHeaderCloseButtonBackgroundPressed:=<SolidColorBrush Color="$flaeche"/>
