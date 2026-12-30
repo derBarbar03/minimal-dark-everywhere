@@ -1,0 +1,40 @@
+/* Minimal Dark: kein Verschieben beim Hover + X-Button bis in die Ecke.
+   Fuer Millenniums Quick CSS. Quick CSS wird von Millennium nicht auf Steams
+   neue Klassennamen umgeschrieben, deshalb stehen hier beide Varianten
+   (alter Name, neuer Name). Werte gemessen mit den Standard-Optionen des
+   Themes (Version 6.8.5). */
+
+/* 1) X-Button: Klickbereich bis in die Fensterecke, Aussehen unveraendert */
+:is(.DesktopUI, .friendsui-container) .title-area-icon.closeButton {
+    overflow: visible !important;
+}
+:is(.DesktopUI, .friendsui-container) .title-area-icon.closeButton > .title-area-icon-inner {
+    box-sizing: content-box !important;
+    padding-top: 24px !important;
+    padding-right: 24px !important;
+    margin-top: -24px !important;
+    margin-right: -24px !important;
+    -webkit-app-region: no-drag !important;
+}
+
+/* 2) Topbar-Tabs (Store, Library, Community, Profil): Text und Icon
+      springen beim Hover nicht mehr hoch. Der aktive Tab bleibt unberuehrt. */
+:root :is(._7AlhCx3XGzBeIrQaCneUD, ._9i6wly5eFP8-):not(._1gqEjB5QsKT_NftD1dEsdZ, ._1CKlUMeUypQ-):hover :is(._19axKcqYRuaJ8vdYKYmtTQ, ._7Ncqx72nJZs-) {
+    margin-top: 5px !important;
+}
+:root :is(._7AlhCx3XGzBeIrQaCneUD, ._9i6wly5eFP8-):not(._1gqEjB5QsKT_NftD1dEsdZ, ._1CKlUMeUypQ-):hover :is(._19axKcqYRuaJ8vdYKYmtTQ, ._7Ncqx72nJZs-)::before {
+    top: 5px !important;
+    margin-top: 0 !important;
+}
+/* Bildposition der Icons; Library (2. Tab) hat schon im Normalzustand 1px */
+:root :is(._7AlhCx3XGzBeIrQaCneUD, ._9i6wly5eFP8-):not(._1gqEjB5QsKT_NftD1dEsdZ, ._1CKlUMeUypQ-, :nth-of-type(2)):hover :is(._19axKcqYRuaJ8vdYKYmtTQ, ._7Ncqx72nJZs-)::before {
+    -webkit-mask-position-y: 2px !important;
+}
+
+/* 3) Seitenleisten in den Einstellungen (Steam und Millennium): der Eintrag
+      unter der Maus wird nicht groesser, rueckt nicht ein und schiebt die
+      anderen nicht nach unten. Der aktive Eintrag bleibt unberuehrt. */
+:root :is(._1-vlriAtKYDViAEunue4VO, .rB0bL-tvRQQ-):not(._2DpXjzK3WWsOtUWUrcuOG7, .mSrabfQ3MsQ-):hover {
+    margin: 0 !important;
+    height: 6px !important;
+}
