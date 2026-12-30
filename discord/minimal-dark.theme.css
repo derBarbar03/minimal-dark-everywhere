@@ -1,0 +1,1044 @@
+/**
+ * @name Minimal Dark
+ * @author derBarbar03
+ * @version 1.0.0
+ * @description Discord im Look von Minimal Dark für Steam: fast schwarz, 1-px-Linien, 5 px Ecken, Akzent erst bei Hover.
+ * @source https://github.com/derBarbar03/minimal-dark-everywhere/tree/main/discord
+ * @website https://github.com/derBarbar03/minimal-dark-everywhere
+ */
+
+/* Vorbild ist das Steam-Theme Minimal Dark von SaiyajinK, wie es mit Millennium
+ * aussieht. Farben und Maße wie in den anderen Ordnern dieses Repos.
+ *
+ * Aufbau
+ *   1. Einstellungen: Akzent, Ecken, Schrift, OLED
+ *   2. Discords Farbvariablen
+ *   3. Rahmen der App: Titelleiste, Fensterknöpfe, Spalten
+ *   4. Serverliste
+ *   5. Kanal- und DM-Liste
+ *   6. Kopfzeile des Kanals
+ *   7. Chat: Nachrichten, Eingabe, Einbettungen
+ *   8. Mitgliederliste und Benutzerfeld
+ *   9. Menüs, Tooltips, Popouts, Dialoge
+ *  10. Schaltflächen
+ *  11. Einstellungen
+ *  12. Scrollbalken
+ *
+ * Discord-Klassen haben seit November 2026 die Form name_AbC123. Ändert Discord
+ * die Endungen erneut, greifen Abschnitte 3 bis 12 nicht mehr, die Farben aus
+ * Abschnitt 2 aber weiter. Anleitung zum Nachziehen in der README. */
+
+
+/* 1. Einstellungen ========================================================= */
+
+:root {
+  /* Akzent: genau eine Zeile aktiv lassen */
+  --md-accent: #ca5010;                 /* Orange · Standard */
+  /* --md-accent: AccentColor; */       /* Windows-Farbe, ungetestet */
+  /* --md-accent: #e81123; */           /* Rot   */
+  /* --md-accent: #e3008c; */           /* Pink  */
+  /* --md-accent: #8764b8; */           /* Lila  */
+  /* --md-accent: #0078d4; */           /* Blau  */
+  /* --md-accent: #0099bc; */           /* Cyan  */
+  /* --md-accent: #10893e; */           /* Grün  */
+  /* --md-accent: #ffb900; */           /* Gold  */
+
+  /* Ecken: 5px "Rounded" · 0px "Square" · 10px "More rounded" */
+  --md-radius: 5px;
+
+  /* Schrift wie Steam, nur wenn installiert */
+  --md-font: "Motiva Sans", "Segoe UI", "gg sans", "Noto Sans", sans-serif;
+
+  /* Flächen */
+  --md-bg: #121212;          /* Hintergrund, Kästen in Ruhe        */
+  --md-bar: #191919;         /* Titelleiste, Eingabe mit Fokus     */
+  --md-surface: #1e1e1e;     /* Hover von Kästen                   */
+  --md-border: #262626;      /* Linien, Rahmen, Eingabefelder      */
+  --md-hover: #2e2e2f;       /* Eingabe bei Hover, Hauptaktion     */
+  --md-card: #141414;
+  --md-card-hover: #181818;
+  --md-menu-border: #121212; /* Rahmen um Menüs, gemessen          */
+  --md-deep: #0c0c0c;
+
+  /* Text */
+  --md-text: #dcdcdc;
+  --md-text-input: #dfe3e6;
+  --md-text-strong: #ffffff;
+  --md-text-soft: #b9bec4;
+  --md-text-muted: #8b929a;  /* Nebenschrift, Icons in Ruhe        */
+  --md-icon: #8b929a;
+  --md-icon-disabled: #2e2e2f;
+
+  /* Status */
+  --md-running: #06e39d;
+  --md-progress: #21d083;
+  --md-blue: #2699ff;
+  --md-red: #f12446;
+  --md-yellow: #ffc82c;
+
+  /* Abgeleitet, nicht ändern */
+  --md-accent-tint: color-mix(in srgb, var(--md-accent) 22%, var(--md-bg));
+  --md-accent-soft: color-mix(in srgb, var(--md-accent) 12%, transparent);
+  --md-text-disabled: color-mix(in srgb, var(--md-text-muted) 45%, var(--md-bg));
+  --md-close-hover: #721e2c;           /* Schließen bei Hover, gemessen */
+  --md-ease: .25s ease-out;
+  --md-transition: color var(--md-ease), background-color var(--md-ease), border-color var(--md-ease), outline-color var(--md-ease), box-shadow var(--md-ease);
+  --md-press: inset 0 0 8px #000000c2;
+  --md-fade: linear-gradient(90deg, var(--md-surface) 0%, var(--md-surface) 50%, transparent 100%);
+  --md-group: linear-gradient(90deg, var(--md-border) 0%, var(--md-border) 40%, transparent 100%);
+  --md-box: 32px;
+  --md-gap: 3px;
+}
+
+/* OLED-Variante: Kommentarzeichen um diesen Block entfernen
+:root {
+  --md-bg: #000000;
+  --md-bar: #080808;
+  --md-surface: #141414;
+  --md-border: #181818;
+  --md-card: #080808;
+  --md-card-hover: #101010;
+  --md-menu-border: #000000;
+  --md-deep: #000000;
+}
+*/
+
+
+/* 2. Discords Farbvariablen ================================================ */
+/* Wirkt unabhängig von Klassennamen. Profile mit eigenem Nitro-Design bleiben
+ * unberührt. */
+
+:root,
+:is(.theme-dark, .theme-light, .theme-darker, .theme-midnight):not(.custom-user-profile-theme) {
+  /* Flächen */
+  --app-frame-background: var(--md-bg) !important;
+  --app-frame-border: var(--md-border) !important;
+  --background-base-lowest: var(--md-bg) !important;
+  --background-base-lower: var(--md-bg) !important;
+  --background-base-low: var(--md-bg) !important;
+  --background-surface-high: var(--md-bg) !important;
+  --background-surface-higher: var(--md-bg) !important;
+  --background-surface-highest: var(--md-bg) !important;
+  --bg-surface-raised: var(--md-bg) !important;
+  --bg-surface-overlay-tmp: var(--md-bg) !important;
+  --background-secondary-alt: var(--md-bg) !important;
+  --background-accent: var(--md-border) !important;
+  --background-mod-subtle: var(--md-surface) !important;
+  --background-mod-muted: var(--md-bar) !important;
+  --background-mod-normal: var(--md-border) !important;
+  --background-mod-strong: var(--md-hover) !important;
+  --background-brand: var(--md-accent) !important;
+  --background-code: var(--md-bar) !important;
+  --background-scrim: rgb(0 0 0 / 70%) !important;
+  --background-scrim-lightbox: rgb(0 0 0 / 90%) !important;
+  --background-feedback-critical: color-mix(in srgb, var(--md-red) 15%, var(--md-bg)) !important;
+  --background-feedback-info: color-mix(in srgb, var(--md-blue) 15%, var(--md-bg)) !important;
+  --background-feedback-positive: color-mix(in srgb, var(--md-progress) 15%, var(--md-bg)) !important;
+  --background-feedback-warning: color-mix(in srgb, var(--md-yellow) 15%, var(--md-bg)) !important;
+  --background-feedback-notification: var(--md-red) !important;
+  --chat-background-default: var(--md-bg) !important;
+  --home-background: var(--md-bg) !important;
+  --modal-background: var(--md-bg) !important;
+  --modal-footer-background: var(--md-bg) !important;
+  --card-background-default: var(--md-card) !important;
+  --card-secondary-bg: var(--md-bar) !important;
+  --user-profile-background-hover: var(--md-surface) !important;
+  --user-profile-border: var(--md-border) !important;
+  --user-profile-overlay-background: var(--md-bg) !important;
+  --user-profile-overlay-background-hover: var(--md-surface) !important;
+  --user-profile-toolbar-background: var(--md-bg) !important;
+  --user-profile-toolbar-border: var(--md-border) !important;
+  --user-profile-note-background-focus: var(--md-bar) !important;
+
+  /* ältere Namen, die Discord teils noch nutzt */
+  --background-primary: var(--md-bg) !important;
+  --background-secondary: var(--md-bg) !important;
+  --background-tertiary: var(--md-bg) !important;
+  --background-floating: var(--md-border) !important;
+  --background-modifier-hover: var(--md-surface) !important;
+  --background-modifier-active: var(--md-bar) !important;
+  --background-modifier-selected: var(--md-bar) !important;
+  --background-modifier-accent: var(--md-border) !important;
+
+  /* Text */
+  --text-default: var(--md-text) !important;
+  --text-strong: var(--md-text-strong) !important;
+  --text-muted: var(--md-text-muted) !important;
+  --text-subtle: var(--md-text-muted) !important;
+  --text-link: var(--md-accent) !important;
+  --text-brand: var(--md-accent) !important;
+  --text-feedback-critical: var(--md-red) !important;
+  --text-feedback-info: var(--md-blue) !important;
+  --text-feedback-positive: var(--md-progress) !important;
+  --text-feedback-warning: var(--md-yellow) !important;
+  --text-status-online: var(--md-running) !important;
+  --text-status-idle: var(--md-yellow) !important;
+  --text-status-dnd: var(--md-red) !important;
+  --text-status-offline: var(--md-text-muted) !important;
+  --chat-text-muted: var(--md-text-muted) !important;
+  --channel-text-area-placeholder: var(--md-text-muted) !important;
+  --textbox-markdown-syntax: var(--md-text-muted) !important;
+  --app-message-embed-secondary-text: var(--md-text-soft) !important;
+  --text-normal: var(--md-text) !important;
+  --header-primary: var(--md-text-strong) !important;
+  --header-secondary: var(--md-text-soft) !important;
+
+  /* Bedienelemente: Hover-Text weiß wie in der Spieleliste, Icons und
+   * Auswahl im Akzent, Icons werden nie weiß */
+  --interactive-text-default: var(--md-text-muted) !important;
+  --interactive-text-hover: var(--md-text-strong) !important;
+  --interactive-text-active: var(--md-accent) !important;
+  --interactive-icon-default: var(--md-icon) !important;
+  --interactive-icon-hover: var(--md-accent) !important;
+  --interactive-icon-active: var(--md-accent) !important;
+  --interactive-muted: var(--md-text-disabled) !important;
+  --interactive-background-hover: var(--md-surface) !important;
+  --interactive-background-active: var(--md-bar) !important;
+  --interactive-background-selected: var(--md-bar) !important;
+  --interactive-normal: var(--md-text-muted) !important;
+  --interactive-hover: var(--md-text-strong) !important;
+  --interactive-active: var(--md-accent) !important;
+  --channels-default: var(--md-text-muted) !important;
+  --channel-icon: var(--md-icon) !important;
+
+  /* Icons */
+  --icon-default: var(--md-icon) !important;
+  --icon-subtle: var(--md-icon) !important;
+  --icon-strong: var(--md-text-soft) !important;
+  --icon-muted: var(--md-text-disabled) !important;
+  --icon-link: var(--md-accent) !important;
+  --icon-feedback-critical: var(--md-red) !important;
+  --icon-feedback-info: var(--md-blue) !important;
+  --icon-feedback-positive: var(--md-progress) !important;
+  --icon-feedback-warning: var(--md-yellow) !important;
+  --icon-status-online: var(--md-running) !important;
+  --icon-status-idle: var(--md-yellow) !important;
+  --icon-status-dnd: var(--md-red) !important;
+  --icon-status-offline: var(--md-text-muted) !important;
+  --icon-voice-muted: var(--md-red) !important;
+
+  /* Linien */
+  --border-subtle: var(--md-border) !important;
+  --border-muted: var(--md-border) !important;
+  --border-normal: var(--md-border) !important;
+  --border-strong: var(--md-hover) !important;
+  --border-focus: var(--md-accent) !important;
+  --border-feedback-critical: var(--md-red) !important;
+  --focus-primary: var(--md-accent) !important;
+
+  /* Akzent statt Blurple */
+  --brand-260: color-mix(in srgb, var(--md-accent), white 40%) !important;
+  --brand-360: color-mix(in srgb, var(--md-accent), white 20%) !important;
+  --brand-400: var(--md-accent) !important;
+  --brand-500: var(--md-accent) !important;
+  --brand-560: color-mix(in srgb, var(--md-accent), black 15%) !important;
+  --brand-600: color-mix(in srgb, var(--md-accent), black 25%) !important;
+  --brand-experiment: var(--md-accent) !important;
+  --brand-experiment-560: color-mix(in srgb, var(--md-accent), black 15%) !important;
+  --control-brand-foreground: var(--md-accent) !important;
+  --control-brand-foreground-new: var(--md-accent) !important;
+
+  /* Eingabefelder: grau, Rahmen erst bei Hover und Fokus im Akzent */
+  --input-background-default: var(--md-border) !important;
+  --input-border-default: transparent !important;
+  --input-border-hover: var(--md-accent) !important;
+  --input-border-active: var(--md-accent) !important;
+  --input-text-default: var(--md-text-input) !important;
+  --input-placeholder-text-default: var(--md-text-muted) !important;
+  --input-icon-default: var(--md-accent) !important;
+  --input-background-error-default: color-mix(in srgb, var(--md-red) 12%, var(--md-border)) !important;
+  --input-border-error-default: var(--md-red) !important;
+  --channeltextarea-background: var(--md-border) !important;
+
+  /* Nachrichten */
+  --message-background-hover: transparent !important;
+  --message-mentioned-background-default: var(--md-accent-soft) !important;
+  --message-mentioned-background-hover: color-mix(in srgb, var(--md-accent) 16%, transparent) !important;
+  --message-highlight-background-default: color-mix(in srgb, var(--md-text-muted) 8%, transparent) !important;
+  --message-highlight-background-hover: color-mix(in srgb, var(--md-text-muted) 12%, transparent) !important;
+  --message-reacted-background-default: var(--md-accent-tint) !important;
+  --message-reacted-text-default: var(--md-accent) !important;
+  --mention-background: color-mix(in srgb, var(--md-accent) 22%, transparent) !important;
+  --mention-foreground: var(--md-accent) !important;
+
+  /* Reaktionen als Kästen */
+  --reaction-background-default: var(--md-bg) !important;
+  --reaction-background-hover: var(--md-surface) !important;
+  --reaction-background-active: var(--md-surface) !important;
+  --reaction-border-default: var(--md-border) !important;
+  --reaction-border-hover: var(--md-accent) !important;
+  --reaction-border-active: var(--md-accent) !important;
+  --reaction-text-default: var(--md-text) !important;
+  --reaction-text-hover: var(--md-accent) !important;
+  --reaction-text-active: var(--md-accent) !important;
+  --reaction-background-reacted-default: var(--md-accent-tint) !important;
+  --reaction-background-reacted-hover: var(--md-accent-tint) !important;
+  --reaction-border-reacted-default: var(--md-accent) !important;
+  --reaction-text-reacted-default: var(--md-accent) !important;
+
+  /* Schaltflächen im neuen Discord-Design. Hauptaktion: Fläche #2e2e2f, Text
+   * im Akzent, bei Hover Akzentfläche. Sonst Kasten mit Akzentrahmen bei Hover. */
+  --control-primary-background-default: var(--md-hover) !important;
+  --control-primary-background-hover: var(--md-accent) !important;
+  --control-primary-background-active: var(--md-accent) !important;
+  --control-primary-border-default: transparent !important;
+  --control-primary-border-hover: var(--md-accent) !important;
+  --control-primary-border-active: var(--md-accent) !important;
+  --control-primary-text-default: var(--md-accent) !important;
+  --control-primary-text-hover: #fff !important;
+  --control-primary-text-active: #fff !important;
+  --control-primary-icon-default: var(--md-accent) !important;
+  --control-primary-icon-hover: #fff !important;
+  --control-primary-icon-active: #fff !important;
+
+  --control-secondary-background-default: var(--md-bg) !important;
+  --control-secondary-background-hover: var(--md-surface) !important;
+  --control-secondary-background-active: var(--md-surface) !important;
+  --control-secondary-border-default: var(--md-border) !important;
+  --control-secondary-border-hover: var(--md-accent) !important;
+  --control-secondary-border-active: var(--md-accent) !important;
+  --control-secondary-text-default: var(--md-text) !important;
+  --control-secondary-text-hover: var(--md-accent) !important;
+  --control-secondary-text-active: #fff !important;
+  --control-secondary-icon-default: var(--md-icon) !important;
+  --control-secondary-icon-hover: var(--md-accent) !important;
+  --control-secondary-icon-active: var(--md-accent) !important;
+
+  --control-critical-primary-background-default: var(--md-hover) !important;
+  --control-critical-primary-background-hover: var(--md-red) !important;
+  --control-critical-primary-background-active: var(--md-red) !important;
+  --control-critical-primary-border-default: transparent !important;
+  --control-critical-primary-border-hover: var(--md-red) !important;
+  --control-critical-primary-border-active: var(--md-red) !important;
+  --control-critical-primary-text-default: var(--md-red) !important;
+  --control-critical-primary-text-hover: #fff !important;
+  --control-critical-primary-text-active: #fff !important;
+  --control-critical-primary-icon-default: var(--md-red) !important;
+  --control-critical-primary-icon-hover: #fff !important;
+  --control-critical-primary-icon-active: #fff !important;
+
+  --control-critical-secondary-background-default: var(--md-bg) !important;
+  --control-critical-secondary-background-hover: var(--md-surface) !important;
+  --control-critical-secondary-background-active: var(--md-surface) !important;
+  --control-critical-secondary-border-default: var(--md-border) !important;
+  --control-critical-secondary-border-hover: var(--md-red) !important;
+  --control-critical-secondary-border-active: var(--md-red) !important;
+  --control-critical-secondary-text-default: var(--md-red) !important;
+  --control-critical-secondary-text-hover: var(--md-red) !important;
+  --control-critical-secondary-text-active: #fff !important;
+  --control-critical-secondary-icon-default: var(--md-red) !important;
+  --control-critical-secondary-icon-hover: var(--md-red) !important;
+  --control-critical-secondary-icon-active: var(--md-red) !important;
+
+  /* Sprachkanal beitreten: Statusfarbe Läuft-Grün */
+  --control-connect-background-default: var(--md-hover) !important;
+  --control-connect-background-hover: var(--md-running) !important;
+  --control-connect-background-active: var(--md-running) !important;
+  --control-connect-border-default: transparent !important;
+  --control-connect-border-hover: var(--md-running) !important;
+  --control-connect-border-active: var(--md-running) !important;
+  --control-connect-text-default: var(--md-running) !important;
+  --control-connect-text-hover: #fff !important;
+  --control-connect-text-active: #fff !important;
+  --control-connect-icon-default: var(--md-running) !important;
+  --control-connect-icon-hover: #fff !important;
+  --control-connect-icon-active: #fff !important;
+
+  --control-icon-only-background-hover: var(--md-surface) !important;
+  --control-icon-only-background-active: var(--md-surface) !important;
+  --control-icon-only-border-hover: var(--md-accent) !important;
+  --control-icon-only-border-active: var(--md-accent) !important;
+  --control-icon-only-icon-default: var(--md-icon) !important;
+  --control-icon-only-icon-hover: var(--md-accent) !important;
+  --control-icon-only-icon-active: var(--md-accent) !important;
+
+  /* Schalter, Checkboxen, Radios: Rahmen und Haken im Akzent, keine große
+   * Akzentfläche */
+  --switch-background-default: var(--md-border) !important;
+  --switch-background-hover: var(--md-hover) !important;
+  --switch-background-selected-default: var(--md-accent-tint) !important;
+  --switch-background-selected-hover: var(--md-accent-tint) !important;
+  --switch-border-default: var(--md-border) !important;
+  --switch-border-hover: var(--md-accent) !important;
+  --switch-border-selected-default: var(--md-accent) !important;
+  --switch-border-selected-hover: var(--md-accent) !important;
+  --switch-thumb-background-default: var(--md-icon) !important;
+  --switch-thumb-background-selected-default: var(--md-accent) !important;
+  --checkbox-background-default: transparent !important;
+  --checkbox-background-hover: #090909 !important;
+  --checkbox-background-active: #090909 !important;
+  --checkbox-background-selected-default: transparent !important;
+  --checkbox-background-selected-hover: #090909 !important;
+  --checkbox-border-default: var(--md-border) !important;
+  --checkbox-border-hover: var(--md-accent) !important;
+  --checkbox-border-active: var(--md-accent) !important;
+  --checkbox-border-selected-default: var(--md-accent) !important;
+  --checkbox-border-selected-hover: var(--md-accent) !important;
+  --checkbox-icon-active: var(--md-accent) !important;
+  --radio-background-default: transparent !important;
+  --radio-background-hover: #090909 !important;
+  --radio-background-active: #090909 !important;
+  --radio-background-selected-default: transparent !important;
+  --radio-background-selected-hover: #090909 !important;
+  --radio-border-default: var(--md-border) !important;
+  --radio-border-hover: var(--md-accent) !important;
+  --radio-border-active: var(--md-accent) !important;
+  --radio-border-selected-default: var(--md-accent) !important;
+  --radio-border-selected-hover: var(--md-accent) !important;
+  --radio-thumb-background-active: var(--md-accent) !important;
+  --slider-indicator-background: var(--md-accent) !important;
+  --slider-track-background: var(--md-border) !important;
+  --progressbar-indicator-background: var(--md-progress) !important;
+  --progressbar-track-background: var(--md-border) !important;
+
+  /* Status */
+  --status-online: var(--md-running) !important;
+  --status-positive: var(--md-progress) !important;
+  --status-positive-background: var(--md-progress) !important;
+  --status-speaking: var(--md-running) !important;
+  --status-danger: var(--md-red) !important;
+  --status-warning: var(--md-yellow) !important;
+  --badge-background-default: var(--md-red) !important;
+  --badge-notification-background: var(--md-red) !important;
+  --badge-text-default: #fff !important;
+  --notice-background-critical: var(--md-bar) !important;
+  --notice-background-info: var(--md-bar) !important;
+  --notice-background-positive: var(--md-bar) !important;
+  --notice-background-warning: var(--md-bar) !important;
+  --notice-text-critical: var(--md-red) !important;
+  --notice-text-info: var(--md-blue) !important;
+  --notice-text-positive: var(--md-progress) !important;
+  --notice-text-warning: var(--md-yellow) !important;
+
+  /* Spoiler */
+  --spoiler-hidden-background: var(--md-border) !important;
+  --spoiler-hidden-background-hover: var(--md-hover) !important;
+  --spoiler-revealed-background: var(--md-bar) !important;
+
+  /* Scrollbalken */
+  --scrollbar-thin-thumb: var(--md-border) !important;
+  --scrollbar-thin-track: transparent !important;
+  --scrollbar-auto-thumb: var(--md-border) !important;
+  --scrollbar-auto-track: transparent !important;
+
+  /* Form: eine Eckenrundung, keine Schatten */
+  --radius-xs: var(--md-radius) !important;
+  --radius-sm: var(--md-radius) !important;
+  --radius-md: var(--md-radius) !important;
+  --radius-lg: var(--md-radius) !important;
+  --radius-xl: var(--md-radius) !important;
+  --shadow-low: none !important;
+  --shadow-medium: none !important;
+  --shadow-high: none !important;
+  --shadow-higher: none !important;
+  --shadow-highest: none !important;
+  --shadow-border: none !important;
+  --shadow-ledge: none !important;
+  --shadow-top-high: none !important;
+  --shadow-bottom-high: none !important;
+  --elevation-low: none !important;
+  --elevation-medium: none !important;
+  --elevation-high: none !important;
+  --elevation-stroke: none !important;
+
+  /* Schrift */
+  --font-primary: var(--md-font) !important;
+  --font-display: var(--md-font) !important;
+  --font-headline: var(--md-font) !important;
+}
+
+::selection { background: color-mix(in srgb, var(--md-accent) 40%, transparent); }
+
+
+/* 3. Rahmen der App ======================================================== */
+
+/* Titelleiste #191919, 40 px hoch wie die Kopfleiste in Steam, darunter die Linie */
+body,
+.refresh-title-bar-small {
+  --custom-app-top-bar-height: 41px !important; /* 40 px plus Linie */
+}
+.bar_3zSH5d {
+  background: var(--md-bar) !important;
+  border-bottom: 1px solid var(--md-border) !important;
+  box-sizing: border-box !important;
+}
+.bar_3zSH5d:has(.winButtons_3zSH5d),
+.trailing_3zSH5d:has(.winButtons_3zSH5d) { padding-right: 0 !important; margin-right: 0 !important; }
+.trailing_3zSH5d:has(.winButtons_3zSH5d) { align-self: stretch !important; }
+.title_3zSH5d { color: var(--md-text-muted) !important; font-size: 13px !important; }
+
+/* Zurück und Vor: 32-px-Kästen, Icons grau, deaktiviert #2e2e2f */
+.backForwardButtons_nS9Yqn { gap: var(--md-gap) !important; }
+.backForwardButtons_nS9Yqn .button_nS9Yqn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--md-box) !important;
+  height: var(--md-box) !important;
+  margin: 0 !important;
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-icon) !important;
+  transition: var(--md-transition) !important;
+}
+.backForwardButtons_nS9Yqn .button_nS9Yqn:hover:not(.disabled_nS9Yqn) {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.backForwardButtons_nS9Yqn .button_nS9Yqn:active:not(.disabled_nS9Yqn) { box-shadow: var(--md-press) !important; }
+.backForwardButtons_nS9Yqn .disabled_nS9Yqn { color: var(--md-icon-disabled) !important; }
+
+/* Fensterknöpfe, gemessen an Steam: 32-px-Kästen, Rahmen #2e2e2f, 3 px Abstand,
+ * 4 px zum rechten Rand. Jeder Knopf ist die Klickfläche über die volle Höhe,
+ * der Kasten liegt als eigene Ebene darunter. Schließen reicht bis in die Ecke. */
+.winButtons_3zSH5d {
+  align-self: center !important;
+  height: calc(var(--custom-app-top-bar-height) - 1px) !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 0 3px !important;
+}
+.winButtons_3zSH5d::before,
+.winButtonsWithDivider_3zSH5d::before { display: none !important; }
+.winButton_3zSH5d {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: calc(var(--md-box) + var(--md-gap)) !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: var(--md-icon) !important;
+}
+.winButton_3zSH5d::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: calc(50% - var(--md-box) / 2) !important;
+  left: calc(var(--md-gap) / 2) !important;
+  width: var(--md-box) !important;
+  height: var(--md-box) !important;
+  box-sizing: border-box !important;
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-hover) !important;
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-transition) !important;
+}
+.winButton_3zSH5d:last-child { width: calc(var(--md-box) + var(--md-gap) / 2 + 4px) !important; }
+.winButton_3zSH5d:last-child::before { left: calc(var(--md-gap) / 2) !important; }
+.winButton_3zSH5d > svg {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin-right: 0 !important;
+}
+.winButton_3zSH5d:last-child > svg { margin-right: calc(4px - var(--md-gap) / 2) !important; }
+.winButton_3zSH5d:hover { color: var(--md-accent) !important; }
+.winButton_3zSH5d:hover::before { background: var(--md-surface) !important; border-color: var(--md-accent) !important; }
+.winButton_3zSH5d:active::before { box-shadow: var(--md-press) !important; }
+.winButtonClose_3zSH5d:hover { color: #fff !important; }
+.winButtonClose_3zSH5d:hover::before { background: var(--md-close-hover) !important; border-color: var(--md-red) !important; }
+.winButtonClose_3zSH5d:hover > svg { stroke: currentColor; stroke-width: .6px; }
+
+/* Spalten: flach, durch 1-px-Linien getrennt statt abgerundeter Panels */
+.base_pog62O,
+.content_pog62O,
+.page_pog62O,
+.chat_z_gUBg,
+.chatContent_z_gUBg { background: var(--md-bg) !important; }
+.guilds_pog62O {
+  background: var(--md-bg) !important;
+  border-right: 1px solid var(--md-border) !important;
+}
+.sidebarList_pog62O,
+.sidebarListRounded_pog62O {
+  background: var(--md-bg) !important;
+  border: none !important;
+  border-right: 1px solid var(--md-border) !important;
+  border-radius: 0 !important;
+}
+.sidebarResizeHandle_pog62O { background: transparent !important; }
+
+
+/* 4. Serverliste =========================================================== */
+/* Icons als Kästen mit 5 px Ecken wie die Spiele in Steam. Hover und Auswahl
+ * zeigen einen Akzentrahmen, die Leiste links ist im Akzent. */
+
+.guilds_pog62O .wrapper_hqZPsU foreignObject { mask: none !important; }
+.guilds_pog62O .wrapper_hqZPsU foreignObject > * {
+  border-radius: var(--md-radius) !important;
+  overflow: hidden !important;
+  outline: 1px solid transparent !important;
+  outline-offset: -1px !important;
+  transition: var(--md-transition) !important;
+}
+.childWrapper_JJ-hgR {
+  background: var(--md-bg) !important;
+  color: var(--md-icon) !important;
+  box-shadow: inset 0 0 0 1px var(--md-border) !important;
+}
+.guilds_pog62O .listItem_rwEpIL:hover .wrapper_hqZPsU foreignObject > *,
+.guilds_pog62O .blobContainer_IaPwK5.selected_IaPwK5 .wrapper_hqZPsU foreignObject > * {
+  outline-color: var(--md-accent) !important;
+}
+.listItem_rwEpIL:hover .childWrapper_JJ-hgR,
+.blobContainer_IaPwK5.selected_IaPwK5 .childWrapper_JJ-hgR {
+  background: var(--md-surface) !important;
+  color: var(--md-accent) !important;
+}
+.item__o8_Xq { background: var(--md-accent) !important; }
+.folderGroupBackground_RTMSuZ {
+  background: transparent !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+}
+.folderIconWrapper_RTMSuZ { border-radius: var(--md-radius) !important; }
+.circleIconButton_g8YUxD {
+  background: var(--md-bg) !important;
+  color: var(--md-icon) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-transition) !important;
+}
+.circleIconButton_g8YUxD:hover {
+  background: var(--md-surface) !important;
+  color: var(--md-accent) !important;
+  border-color: var(--md-accent) !important;
+}
+
+
+/* 5. Kanal- und DM-Liste =================================================== */
+/* Zeilen wie die Spieleliste: in Ruhe grau, ungelesen hell, Hover mit
+ * Ausblend-Verlauf und weißem Text, Auswahl fett im Akzent. Icons grau, bei
+ * Hover und Auswahl im Akzent. */
+
+.header_XH4OpX {
+  background: var(--md-bg) !important;
+  border-bottom: 1px solid var(--md-border) !important;
+  box-shadow: none !important;
+}
+.header_XH4OpX .name_XH4OpX { color: var(--md-text) !important; transition: var(--md-transition) !important; }
+.header_XH4OpX:hover .name_XH4OpX { color: var(--md-accent) !important; }
+
+.link_TNyK-N,
+.interactive_zln_tS {
+  border-radius: var(--md-radius) !important;
+  background-color: transparent !important;
+  transition: var(--md-transition) !important;
+}
+.wrapper_TNyK-N:hover .link_TNyK-N,
+.modeSelected_TNyK-N .link_TNyK-N,
+.interactive_zln_tS:hover,
+.interactive_zln_tS.interactiveSelected_zln_tS {
+  background: var(--md-fade) !important;
+}
+.wrapper_TNyK-N .name_TNyK-N,
+.wrapper_TNyK-N .icon_TNyK-N { color: var(--md-text-muted) !important; transition: var(--md-transition) !important; }
+.modeUnreadImportant_TNyK-N .name_TNyK-N { color: var(--md-text) !important; }
+.modeMuted_TNyK-N .name_TNyK-N,
+.modeMuted_TNyK-N .icon_TNyK-N { color: var(--md-text-disabled) !important; }
+.wrapper_TNyK-N:hover .name_TNyK-N { color: var(--md-text-strong) !important; }
+.wrapper_TNyK-N:hover .icon_TNyK-N { color: var(--md-accent) !important; }
+.modeSelected_TNyK-N .name_TNyK-N,
+.modeSelected_TNyK-N .icon_TNyK-N { color: var(--md-accent) !important; }
+.modeSelected_TNyK-N .name_TNyK-N { font-weight: 600 !important; }
+.unread_TNyK-N { background: var(--md-accent) !important; }
+
+.interactive_zln_tS.interactiveSelected_zln_tS,
+.interactive_zln_tS.interactiveSelected_zln_tS * { color: var(--md-accent) !important; }
+
+/* Kategorien wie die Gruppenköpfe der Spieleliste */
+.mainContent_yOdhm_ {
+  background: var(--md-group) !important;
+  border-top: 1px solid var(--md-border) !important;
+  border-bottom: 1px solid var(--md-border) !important;
+  border-radius: 0 !important;
+}
+.mainContent_yOdhm_ .name_yOdhm_ {
+  color: var(--md-text-soft) !important;
+  font-size: 12px !important;
+  transition: var(--md-transition) !important;
+}
+.mainContent_yOdhm_ .icon_yOdhm_ { color: var(--md-icon) !important; }
+.mainContent_yOdhm_:hover .name_yOdhm_,
+.mainContent_yOdhm_:hover .icon_yOdhm_ { color: var(--md-accent) !important; }
+
+
+/* 6. Kopfzeile des Kanals ================================================== */
+/* Icons rechts als 32-px-Kästen mit 3 px Abstand, wie die Werkzeugknöpfe in
+ * Steam. Suchfeld wie ein Eingabefeld, Lupe im Akzent. */
+
+.subtitleContainer_z_gUBg,
+.container_ybUK7Z {
+  background: var(--md-bg) !important;
+}
+.subtitleContainer_z_gUBg { border-bottom: 1px solid var(--md-border) !important; box-shadow: none !important; }
+.container_ybUK7Z::after,
+.children_ybUK7Z::after { display: none !important; }
+.title_ybUK7Z { color: var(--md-text) !important; }
+.toolbar_ybUK7Z { gap: var(--md-gap) !important; align-items: center !important; }
+
+.iconWrapper_ybUK7Z.clickable_ybUK7Z {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: var(--md-box) !important;
+  height: var(--md-box) !important;
+  margin: 0 !important;
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-icon) !important;
+  transition: var(--md-transition) !important;
+}
+.iconWrapper_ybUK7Z.clickable_ybUK7Z .icon_ybUK7Z { color: inherit !important; }
+.iconWrapper_ybUK7Z.clickable_ybUK7Z:hover {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.iconWrapper_ybUK7Z.clickable_ybUK7Z:active { box-shadow: var(--md-press) !important; }
+.iconWrapper_ybUK7Z.selected_ybUK7Z {
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+.searchBar_B1ffsk {
+  height: var(--md-box) !important;
+  box-sizing: border-box !important;
+  background: var(--md-border) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  transition: var(--md-transition) !important;
+}
+.searchBar_B1ffsk:hover { background: var(--md-hover) !important; border-color: var(--md-accent) !important; }
+.searchBar_B1ffsk:focus-within { background: var(--md-bar) !important; border-color: var(--md-accent) !important; }
+.searchBar_B1ffsk [contenteditable],
+.searchBar_B1ffsk input { color: var(--md-text-input) !important; font-weight: 300 !important; }
+.searchIcon_B1ffsk,
+.searchBar_B1ffsk svg { flex: none !important; color: var(--md-accent) !important; }
+
+/* Reiter auf der Freundesseite wie die Reiter der Kopfleiste */
+.tabBar_zrUwGA { gap: var(--md-gap) !important; }
+.tabBar_zrUwGA .item_zrUwGA {
+  margin: 0 !important;
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-text-muted) !important;
+  transition: var(--md-transition) !important;
+}
+.tabBar_zrUwGA .item_zrUwGA:hover { color: var(--md-accent) !important; border-color: var(--md-accent) !important; }
+.tabBar_zrUwGA .item_zrUwGA:active { box-shadow: var(--md-press) !important; }
+.tabBar_zrUwGA .item_zrUwGA[aria-selected="true"] {
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.tabBar_zrUwGA .addFriend_zrUwGA {
+  background: var(--md-hover) !important;
+  border-color: transparent !important;
+  color: var(--md-accent) !important;
+}
+.tabBar_zrUwGA .addFriend_zrUwGA:hover { background: var(--md-accent) !important; color: #fff !important; }
+
+
+/* 7. Chat ================================================================== */
+
+/* Nachrichten: Hover mit Ausblend-Verlauf, Erwähnungen mit Kante im Akzent */
+.message_SY_P2T { transition: var(--md-transition) !important; }
+.message_SY_P2T:hover,
+.message_SY_P2T.selected_SY_P2T { background-image: var(--md-fade) !important; }
+.mentioned_SY_P2T::before { background: var(--md-accent) !important; }
+.replying_SY_P2T::before { background: var(--md-text-muted) !important; }
+.divider_4TfzT5 { border-color: var(--md-red) !important; }
+
+/* Eingabe: Fläche #262626, Rahmen bei Hover und Fokus rundum im Akzent */
+.channelTextArea_z_gUBg {
+  background: var(--md-border) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  transition: var(--md-transition) !important;
+}
+.channelTextArea_z_gUBg:hover { background: var(--md-hover) !important; border-color: var(--md-accent) !important; }
+.channelTextArea_z_gUBg:focus-within { background: var(--md-bar) !important; border-color: var(--md-accent) !important; }
+.channelTextArea_z_gUBg .scrollableContainer_2x8-Qn,
+.channelTextArea_z_gUBg .themedBackground_2x8-Qn { background: transparent !important; }
+.channelTextArea_z_gUBg .slateTextArea_q99V_- { color: var(--md-text-input) !important; font-weight: 300 !important; }
+.channelTextArea_z_gUBg .buttons_2x8-Qn,
+.channelTextArea_z_gUBg .attachButton_2x8-Qn { color: var(--md-icon) !important; }
+.channelTextArea_z_gUBg .buttons_2x8-Qn > *:hover,
+.channelTextArea_z_gUBg .attachButton_2x8-Qn:hover { color: var(--md-accent) !important; }
+
+/* Einbettungen als Karte */
+.embedFull_XyW1ZT {
+  background: var(--md-card) !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--md-border) !important;
+}
+.embedTitle_XyW1ZT,
+.embedTitleLink_XyW1ZT { color: var(--md-accent) !important; }
+
+/* Code */
+.markup_ku1OHH code { border-color: var(--md-border) !important; }
+.codeContainer_ku1OHH pre,
+.markup_ku1OHH pre { border: 1px solid var(--md-border) !important; border-radius: var(--md-radius) !important; }
+
+/* Reaktionen */
+.reaction_MmKct8 { border-width: 1px !important; border-radius: var(--md-radius) !important; transition: var(--md-transition) !important; }
+
+
+/* 8. Mitgliederliste und Benutzerfeld ====================================== */
+
+.container_86es0b,
+.membersWrap_86es0b,
+.members_86es0b {
+  background: var(--md-bg) !important;
+}
+.container_86es0b { border-left: 1px solid var(--md-border) !important; }
+.membersGroup_86es0b {
+  background: var(--md-group) !important;
+  border-top: 1px solid var(--md-border) !important;
+  border-bottom: 1px solid var(--md-border) !important;
+  color: var(--md-text-soft) !important;
+}
+.container_J1Adu_ {
+  border-radius: var(--md-radius) !important;
+  background-color: transparent !important;
+  transition: var(--md-transition) !important;
+}
+.container_J1Adu_:hover,
+.container_J1Adu_.selected_J1Adu_ { background: var(--md-fade) !important; }
+
+/* Benutzerfeld unten links: Kasten mit Linie, Knöpfe als Kästen */
+.panels_pog62O {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+}
+.container_g6VwXp { background: transparent !important; }
+.buttons_g6VwXp { gap: var(--md-gap) !important; }
+.button_Y-8oZW {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-icon) !important;
+  transition: var(--md-transition) !important;
+}
+.button_Y-8oZW.enabled_Y-8oZW:hover {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.button_Y-8oZW.enabled_Y-8oZW:active { box-shadow: var(--md-press) !important; }
+.button_Y-8oZW.redGlow_Y-8oZW { color: var(--md-red) !important; }
+.button_Y-8oZW.redGlow_Y-8oZW:hover { border-color: var(--md-red) !important; color: var(--md-red) !important; }
+.accountPopoutButton_g6VwXp { border-radius: var(--md-radius) !important; transition: var(--md-transition) !important; }
+
+
+/* 9. Menüs, Tooltips, Popouts, Dialoge ===================================== */
+
+/* Kontextmenü wie das Steam-Menü, gemessen: Fläche #262626, Rahmen #121212,
+ * Einträge 27 px, Hover #121212 mit Text, Icon und Kante links im Akzent */
+.menu_M3qk4j {
+  background: var(--md-border) !important;
+  border: 1px solid var(--md-menu-border) !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  animation: md-reveal 420ms cubic-bezier(.2, .8, .2, 1) both;
+}
+.scroller_M3qk4j { padding: 0 !important; }
+.item_M3qk4j {
+  min-height: 27px !important;
+  margin: 0 !important;
+  padding: 5px 12px 5px 10px !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  border-left: 1px solid var(--md-surface) !important;
+  background: transparent !important;
+  color: var(--md-text) !important;
+  font-size: 14px !important;
+  transition: var(--md-transition) !important;
+}
+.item_M3qk4j .icon_M3qk4j,
+.item_M3qk4j .iconContainer_M3qk4j { color: var(--md-icon) !important; transition: var(--md-transition) !important; }
+.item_M3qk4j.focused_M3qk4j,
+.item_M3qk4j:active:not(.disabled_M3qk4j) {
+  background: var(--md-bg) !important;
+  color: var(--md-accent) !important;
+  border-left-color: var(--md-accent) !important;
+}
+.item_M3qk4j.focused_M3qk4j .icon_M3qk4j,
+.item_M3qk4j.focused_M3qk4j .iconContainer_M3qk4j { color: var(--md-accent) !important; }
+.item_M3qk4j.colorDanger_M3qk4j,
+.item_M3qk4j.colorDanger_M3qk4j .icon_M3qk4j { color: var(--md-red) !important; }
+.item_M3qk4j.colorDanger_M3qk4j.focused_M3qk4j { border-left-color: var(--md-red) !important; }
+.item_M3qk4j.disabled_M3qk4j { color: var(--md-text-disabled) !important; }
+.separator_M3qk4j {
+  margin: 0 !important;
+  border-bottom: 1px solid var(--md-menu-border) !important;
+  background: transparent !important;
+}
+.checkbox_M3qk4j,
+.check_M3qk4j,
+.radioSelection_M3qk4j { color: var(--md-accent) !important; }
+@keyframes md-reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+/* Tooltips in den Menüfarben, ohne Pfeil */
+.tooltip_3_v8qp.tooltipPrimary_3_v8qp,
+.tooltip_3_v8qp.tooltipGrey_3_v8qp {
+  background: var(--md-border) !important;
+  border: 1px solid var(--md-menu-border) !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  color: var(--md-text) !important;
+}
+.tooltipPointer_3_v8qp,
+.tooltipPointerBg_3_v8qp { display: none !important; }
+
+/* Popouts, Profile und Dialoge: #121212 mit Linie, Titel im Akzent, kein Schatten */
+[role="dialog"],
+[role="menu"] { box-shadow: none !important; }
+.root__KoJTP,
+.container_dvN-MP,
+.outer_P1YEjQ:not(.custom-user-profile-theme) {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+}
+.header__KoJTP :is(h1, h2),
+.headerTitle_dvN-MP { color: var(--md-accent) !important; }
+.footer__KoJTP {
+  background: var(--md-bg) !important;
+  border-top: 1px solid var(--md-border) !important;
+  box-shadow: none !important;
+}
+
+
+/* 10. Schaltflächen ======================================================== */
+/* Ältere Discord-Schaltflächen. Neue nutzen die Variablen aus Abschnitt 2. */
+
+.button_9OQtot {
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-transition) !important;
+}
+.button_9OQtot:active:not(:disabled) { box-shadow: var(--md-press) !important; }
+
+/* Hauptaktion: Fläche #2e2e2f, Text in der Statusfarbe, bei Hover gefüllt */
+.lookFilled_9OQtot:is(.colorBrand_9OQtot, .colorGreen_9OQtot, .colorRed_9OQtot) {
+  background: var(--md-hover) !important;
+  border: 1px solid transparent !important;
+}
+.lookFilled_9OQtot.colorBrand_9OQtot { color: var(--md-accent) !important; }
+.lookFilled_9OQtot.colorGreen_9OQtot { color: var(--md-running) !important; }
+.lookFilled_9OQtot.colorRed_9OQtot { color: var(--md-red) !important; }
+.lookFilled_9OQtot.colorBrand_9OQtot:hover:not(:disabled) { background: var(--md-accent) !important; color: #fff !important; }
+.lookFilled_9OQtot.colorGreen_9OQtot:hover:not(:disabled) { background: var(--md-running) !important; color: #fff !important; }
+.lookFilled_9OQtot.colorRed_9OQtot:hover:not(:disabled) { background: var(--md-red) !important; color: #fff !important; }
+
+/* Normale Schaltfläche: Kasten, bei Hover Rahmen und Text im Akzent */
+.lookFilled_9OQtot:is(.colorPrimary_9OQtot, .colorTransparent_9OQtot, .colorWhite_9OQtot),
+.lookOutlined_9OQtot {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  color: var(--md-text) !important;
+}
+.lookFilled_9OQtot:is(.colorPrimary_9OQtot, .colorTransparent_9OQtot, .colorWhite_9OQtot):hover:not(:disabled),
+.lookOutlined_9OQtot:hover:not(:disabled) {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.lookFilled_9OQtot:is(.colorPrimary_9OQtot, .colorTransparent_9OQtot, .colorWhite_9OQtot):active:not(:disabled),
+.lookOutlined_9OQtot:active:not(:disabled) { color: #fff !important; }
+.lookLink_9OQtot,
+.colorLink_9OQtot { color: var(--md-accent) !important; }
+.button_9OQtot:disabled { opacity: .45 !important; }
+
+
+/* 11. Einstellungen ======================================================== */
+/* Navigation wie die Einstellungs-Tabs in Steam: Kasten mit Linie, Hover mit
+ * Rahmen und Text im Akzent, ohne zu springen. Der aktive Eintrag rückt 6 px ein. */
+
+.sidebar_cR4ic2,
+.sidebarRegion_jnk11m,
+.sidebarRegionScroller_jnk11m {
+  background: var(--md-bg) !important;
+}
+.sidebar_cR4ic2,
+.sidebarRegion_jnk11m { border-right: 1px solid var(--md-border) !important; }
+.contentRegion_jnk11m,
+.contentRegionScroller_jnk11m { background: var(--md-bg) !important; }
+.sectionLabel_cR4ic2,
+.side_6zZYhF .header_6zZYhF { color: var(--md-text-muted) !important; }
+.side_6zZYhF .separator_6zZYhF { background: var(--md-border) !important; }
+
+.item_xyJHva,
+.side_6zZYhF .item_6zZYhF {
+  box-sizing: border-box !important;
+  margin-block: 0 4px !important;
+  background: transparent !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-text-soft) !important;
+  transition: var(--md-transition), margin var(--md-ease) !important;
+}
+.item_xyJHva:hover:not(.active_xyJHva),
+.side_6zZYhF .item_6zZYhF:hover:not(.selected_6zZYhF) {
+  background: var(--md-bg) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.item_xyJHva:active:not(.active_xyJHva),
+.side_6zZYhF .item_6zZYhF:active:not(.selected_6zZYhF) { color: #fff !important; }
+.item_xyJHva.active_xyJHva,
+.side_6zZYhF .item_6zZYhF.selected_6zZYhF {
+  margin-inline: 6px !important;
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.item_xyJHva *,
+.side_6zZYhF .item_6zZYhF * { color: inherit !important; }
+.item_xyJHva.destructive_xyJHva,
+.side_6zZYhF .item_6zZYhF.destructive_6zZYhF { color: var(--md-red) !important; }
+
+/* Abschnittstitel im Akzent */
+.contentColumn_jnk11m > :is(h1, h2):first-child,
+.contentColumn_jnk11m > * > :is(h1, h2):first-child { color: var(--md-accent) !important; }
+
+
+/* 12. Scrollbalken ========================================================= */
+/* Griff #262626, bei Hover im Akzent. Wo Discord die Standard-Scrollbalken
+ * nutzt, wirken nur die Farben aus Abschnitt 2. */
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--md-border) !important;
+  background-clip: padding-box !important;
+  border: 2px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--md-accent) !important; }
+::-webkit-scrollbar-thumb:active { background-color: var(--md-accent) !important; border-width: 1px !important; }
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner { background: transparent !important; border: none !important; }

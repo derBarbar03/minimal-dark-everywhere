@@ -12,6 +12,7 @@ Guss. Die Werte sind deshalb an Screenshots des Steam-Clients nachgemessen.
 | [`steam/`](steam/) | Steam | Quick-CSS-Block für Millennium, ergänzt das Original-Theme | [steam/README.md](steam/README.md) |
 | [`explorer/`](explorer/) | Windows-11-Explorer | Config für den Explorer Styler und zwei Mods für Windhawk | [explorer/README.md](explorer/README.md) |
 | [`firefox/`](firefox/) | Firefox | `userChrome.css` und `userContent.css`, dazu 16 Themes | [firefox/README.md](firefox/README.md) |
+| [`discord/`](discord/) | Discord | Theme für Vencord und BetterDiscord | [discord/README.md](discord/README.md) |
 
 ## Der Look
 
