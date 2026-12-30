@@ -819,6 +819,31 @@ body,
   transition: var(--md-transition) !important;
 }
 .searchBar_B1ffsk:hover { background: var(--md-hover) !important; border-color: var(--md-accent) !important; }
+/* Suchleiste in der Kopfzeile, Aufbau laut echtem DOM: .search_i16Ad0 >
+ * .searchBar_i16Ad0 mit Slate-Editor und Lupe. Wie ein Eingabefeld: #262626,
+ * bei Hover #2e2e2f, angeklickt #191919, beides mit Akzentrahmen. */
+.searchBar_i16Ad0 {
+  box-sizing: border-box !important;
+  background: var(--md-border) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  transition: var(--md-transition) !important;
+}
+.searchBar_i16Ad0:hover {
+  background: var(--md-hover) !important;
+  border-color: var(--md-accent) !important;
+}
+.searchBar_i16Ad0:focus-within,
+.searchBar_i16Ad0:is(.focused_i16Ad0, .open_i16Ad0),
+:is(.focused_i16Ad0, .open_i16Ad0) .searchBar_i16Ad0 {
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+}
+.searchBar_i16Ad0 .editor_uNafB1 { color: var(--md-text-input) !important; font-weight: 300 !important; }
+.searchBar_i16Ad0 [data-slate-placeholder] { color: var(--md-text-muted) !important; opacity: 1 !important; }
+.searchBar_i16Ad0 :is(.icon_i16Ad0, .icon_v966Ys) { color: var(--md-accent) !important; }
+
 /* Angeklickt: Discord legt beim Tippen eine schwebende Suche über die Leiste
  * oder hält den Fokus in einem Menü außerhalb. Deshalb mehrere Wege zum
  * Akzentrahmen. */
