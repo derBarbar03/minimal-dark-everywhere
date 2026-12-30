@@ -1,37 +1,37 @@
 # minimal-dark-everywhere
 
-Minimal Dark, das Steam-Theme von SaiyajinK, für weitere Programme.
+Minimal Dark für weitere Programme. Vorbild ist das Steam-Theme
+[Minimal Dark von SaiyajinK](https://github.com/SaiyajinK/Minimal-Dark-for-Steam), wie es in Steam mit
+[Millennium](https://steambrew.app) aussieht. Jedes Programm soll sich neben Steam anfühlen wie aus einem
+Guss. Die Werte sind deshalb an Screenshots des Steam-Clients nachgemessen.
 
-## Steam
+## Projekte
 
-Im Ordner `steam/` liegt ein Quick-CSS-Block für [Millennium](https://steambrew.app), der das Original-Theme
-[Minimal Dark for Steam](https://github.com/SaiyajinK/Minimal-Dark-for-Steam) ergänzt: Beim Hover verschiebt
-sich in Topbar und Einstellungen nichts mehr, und der Schließen-Knopf reicht bis in die Fensterecke. Details
-in [`steam/README.md`](steam/README.md).
+| Ordner | Programm | Womit | Anleitung |
+|---|---|---|---|
+| [`steam/`](steam/) | Steam | Quick-CSS-Block für Millennium, ergänzt das Original-Theme | [steam/README.md](steam/README.md) |
+| [`explorer/`](explorer/) | Windows-11-Explorer | Config für den Explorer Styler und zwei Mods für Windhawk | [explorer/README.md](explorer/README.md) |
+| [`firefox/`](firefox/) | Firefox | `userChrome.css` und `userContent.css`, dazu 16 Themes | [firefox/README.md](firefox/README.md) |
 
-## Windows 11 Datei-Explorer
+## Der Look
 
-Drei Teile für [Windhawk](https://windhawk.net), im Ordner `explorer/`:
+Fast schwarze Flächen in wenigen Stufen, Kästen mit 1-px-Linien und 5 px Ecken statt Schatten, 3 px
+Abstand zwischen Kästen, graue Linien-Icons. Die Akzentfarbe taucht erst bei Hover, Fokus oder Auswahl
+auf, dann an Rahmen und Text zugleich.
 
-| Datei | Was sie macht | Wie einspielen |
-|---|---|---|
-| `minimal-dark-explorer.yaml` | Reiter, Adressleiste, Befehlsleiste, Menüs und Symbole des Explorers | Mod *Windows 11 File Explorer Styler* installieren, Inhalt in dessen Einstellungen einfügen |
-| `minimal-dark-fensterknoepfe.wh.cpp` | Minimieren, Maximieren und Schließen als 32-px-Kästen, läuft in `dwm.exe` | In Windhawk *Neuen Mod erstellen*, Code einfügen, kompilieren, ab- und wieder anmelden |
-| `minimal-dark-seitenleiste.wh.cpp` | Seitenleiste: Pfeile und Trennlinien im Akzent, Pins grau, Hover mit Akzentrahmen | In Windhawk *Neuen Mod erstellen*, Code einfügen, kompilieren |
+| Rolle | Farbe |
+|---|---|
+| Hintergrund | `#121212` |
+| Leiste | `#191919` |
+| Fläche, Hover | `#1e1e1e` |
+| Linie, Rahmen | `#262626` |
+| Hover hell, Rahmen der Fensterknöpfe | `#2e2e2f` |
+| Text | `#dcdcdc` |
+| Text leise, Icons | `#8b929a` |
+| Akzent | Windows-Akzentfarbe, sonst `#CA5010` |
+| Schließen bei Hover | Fläche `#721e2c`, Rahmen `#f12446` |
 
-Die Akzentfarbe ist in beiden Mods `#CA5010` und lässt sich in den Einstellungen ändern. Der Explorer
-Styler nimmt die Windows-Akzentfarbe.
+Knöpfe, Reiter und Fensterknöpfe sind 32 px hohe Kästen mit 3 px Abstand, alle auf einer Höhe.
+Icons werden nie weiß, sondern bei Hover in der Akzentfarbe. Schatten gibt es keine.
 
-Der Mod für die Fensterknöpfe ist ein Fork von *Caption Buttons Customizer* von grn15RenS, MIT-Lizenz.
-
-## Firefox
-
-Im Ordner `firefox/`, Anleitung in [firefox/README.md](firefox/README.md):
-
-| Datei | Was sie macht | Wie einspielen |
-|---|---|---|
-| `chrome/userChrome.css`, `chrome/userContent.css`, `chrome/md-farben.css` | Tabs, Leisten, Fensterknöpfe, Adressleiste, Menüs und interne Seiten wie Einstellungen und Neuer Tab | Ordner `chrome` und `user.js` in den Profilordner aus `about:support` kopieren, Firefox neu starten |
-| `xpi/` | 16 Themes für about:addons, 8 Akzentfarben, je normal und OLED, nur Farben | Nicht signiert: vorübergehend über `about:debugging` oder nach Signierung auf addons.mozilla.org |
-| `themes/build.py` | Baut die Themes neu, auch mit eigener Farbe | `python themes/build.py --farbe "#ff6a00" --name Eigen` |
-
-Die Akzentfarbe steht in `chrome/md-farben.css`, Standard `#CA5010`.
+Die Akzentfarbe lässt sich in jedem Projekt ändern. Wo, steht in der jeweiligen Anleitung.
