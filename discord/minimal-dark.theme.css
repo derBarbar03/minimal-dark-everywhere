@@ -80,7 +80,6 @@
   --md-accent-tint: color-mix(in srgb, var(--md-accent) 22%, var(--md-bg));
   --md-accent-soft: color-mix(in srgb, var(--md-accent) 12%, transparent);
   --md-text-disabled: color-mix(in srgb, var(--md-text-muted) 45%, var(--md-bg));
-  --md-group-text: color-mix(in srgb, var(--md-accent) 40%, var(--md-text-soft));
   --md-close-hover: #721e2c;           /* Schließen bei Hover, gemessen */
   --md-ease: .25s ease-out;
   --md-transition: color var(--md-ease), background-color var(--md-ease), border-color var(--md-ease), outline-color var(--md-ease), box-shadow var(--md-ease);
@@ -674,18 +673,23 @@ body,
 .interactive_zln_tS.interactiveSelected_zln_tS,
 .interactive_zln_tS.interactiveSelected_zln_tS * { color: var(--md-accent) !important; }
 
-/* Kategorien: gleiche Fläche wie der Rest, Schrift mit orangem Stich,
- * bei Hover ganz im Akzent */
+/* Kategorien: gleiche Fläche wie der Rest, darunter eine Linie im Akzent über
+ * die ganze Zeile. Schrift grau, bei Hover im Akzent. */
 .mainContent_yOdhm_ {
   background: transparent !important;
   border: none !important;
 }
+.containerDefault_yOdhm_ .wrapper_yOdhm_ {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: inset 0 -1px 0 var(--md-accent) !important;
+}
 .mainContent_yOdhm_ .name_yOdhm_ {
-  color: var(--md-group-text) !important;
+  color: var(--md-text-soft) !important;
   font-size: 12px !important;
   transition: var(--md-transition) !important;
 }
-.mainContent_yOdhm_ .icon_yOdhm_ { color: var(--md-group-text) !important; transition: var(--md-transition) !important; }
+.mainContent_yOdhm_ .icon_yOdhm_ { color: var(--md-icon) !important; transition: var(--md-transition) !important; }
 .mainContent_yOdhm_:hover .name_yOdhm_,
 .mainContent_yOdhm_:hover .icon_yOdhm_ { color: var(--md-accent) !important; }
 
@@ -878,10 +882,73 @@ body,
 .channelTextArea_z_gUBg .scrollableContainer_2x8-Qn,
 .channelTextArea_z_gUBg .themedBackground_2x8-Qn { background: transparent !important; }
 .channelTextArea_z_gUBg .slateTextArea_q99V_- { color: var(--md-text-input) !important; font-weight: 300 !important; }
-.channelTextArea_z_gUBg .buttons_2x8-Qn,
-.channelTextArea_z_gUBg .attachButton_2x8-Qn { color: var(--md-icon) !important; }
-.channelTextArea_z_gUBg .buttons_2x8-Qn > *:hover,
-.channelTextArea_z_gUBg .attachButton_2x8-Qn:hover { color: var(--md-accent) !important; }
+/* Schreibleiste 40 px hoch wie die Leisten in Steam: innen 38 px, Icons als
+ * 32-px-Kästen mit 3 px Abstand zueinander und zum Rand. Grau, bei Hover
+ * Rahmen und Icon im Akzent. */
+body,
+.channelTextArea_z_gUBg { --custom-channel-textarea-text-area-height: 38px !important; }
+.channelTextArea_z_gUBg .inner_2x8-Qn:has(.attachWrapper_7TM4SO) { padding-left: 0 !important; }
+.channelTextArea_z_gUBg .attachWrapper_7TM4SO {
+  display: flex !important;
+  align-items: center !important;
+  height: var(--custom-channel-textarea-text-area-height) !important;
+  padding: 0 12px 0 var(--md-gap) !important;
+  margin: 0 !important;
+}
+.channelTextArea_z_gUBg .buttons_2x8-Qn {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--md-gap) !important;
+  height: var(--custom-channel-textarea-text-area-height) !important;
+  margin: 0 !important;
+  padding: 0 var(--md-gap) 0 0 !important;
+}
+.channelTextArea_z_gUBg .attachButton_2x8-Qn,
+.channelTextArea_z_gUBg .buttons_2x8-Qn > :not(.hiddenAppLauncherAnchor_2x8-Qn):not(:empty) {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--md-box) !important;
+  min-width: var(--md-box) !important;
+  height: var(--md-box) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-icon) !important;
+  transition: var(--md-transition) !important;
+}
+.channelTextArea_z_gUBg .attachButton_2x8-Qn:hover,
+.channelTextArea_z_gUBg .buttons_2x8-Qn > :not(.hiddenAppLauncherAnchor_2x8-Qn):not(:empty):hover {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.channelTextArea_z_gUBg .attachButton_2x8-Qn:active,
+.channelTextArea_z_gUBg .buttons_2x8-Qn > :not(.hiddenAppLauncherAnchor_2x8-Qn):not(:empty):active { box-shadow: var(--md-press) !important; }
+/* Innere Hüllen füllen den Kasten, ohne eigene Fläche oder Abstände */
+.channelTextArea_z_gUBg .attachButton_2x8-Qn *,
+.channelTextArea_z_gUBg .buttons_2x8-Qn > * * {
+  margin: 0 !important;
+  background-color: transparent !important;
+  color: inherit !important;
+}
+.channelTextArea_z_gUBg .attachButton_2x8-Qn > *,
+.channelTextArea_z_gUBg .buttons_2x8-Qn > * :is(button, .button_2x8-Qn, .attachButtonInner_7TM4SO) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
 
 /* Einbettungen als Karte */
 .embedFull_XyW1ZT {
