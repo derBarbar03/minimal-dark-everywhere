@@ -466,28 +466,63 @@ body,
 .trailing_3zSH5d:has(.winButtons_3zSH5d) { align-self: stretch !important; }
 .title_3zSH5d { color: var(--md-text-muted) !important; font-size: 13px !important; }
 
-/* Zurück und Vor: 32-px-Kästen, Icons grau, deaktiviert #2e2e2f */
-.backForwardButtons_nS9Yqn { gap: var(--md-gap) !important; }
-.backForwardButtons_nS9Yqn .button_nS9Yqn {
+/* Linke Seite der Titelleiste: Zurück, Vor und weitere Knöpfe wie die Lupe
+ * als 32-px-Kästen mit 3 px Abstand. Pfeile wie im Firefox-Theme nachgemessen:
+ * 16 px, 2-px-Linie, grau, deaktiviert #2e2e2f bei voll sichtbarem Kasten. */
+.leading_3zSH5d,
+.backForwardButtons_nS9Yqn {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--md-gap) !important;
+}
+.leading_3zSH5d > *,
+.backForwardButtons_nS9Yqn > *,
+.backForwardButtons_nS9Yqn :is(.back_nS9Yqn, .forward_nS9Yqn) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.backForwardButtons_nS9Yqn .button_nS9Yqn,
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))) {
+  position: relative !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   width: var(--md-box) !important;
   height: var(--md-box) !important;
   margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
   background: var(--md-bg) !important;
   border: 1px solid var(--md-border) !important;
   border-radius: var(--md-radius) !important;
   color: var(--md-icon) !important;
   transition: var(--md-transition) !important;
 }
-.backForwardButtons_nS9Yqn .button_nS9Yqn:hover:not(.disabled_nS9Yqn) {
+.leading_3zSH5d :is(button, [role="button"]) * { opacity: 1 !important; color: inherit !important; }
+.backForwardButtons_nS9Yqn .button_nS9Yqn:hover:not(.disabled_nS9Yqn, [aria-disabled="true"]),
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.disabled_nS9Yqn, [aria-disabled="true"], :disabled):hover {
   background: var(--md-surface) !important;
   border-color: var(--md-accent) !important;
   color: var(--md-accent) !important;
 }
-.backForwardButtons_nS9Yqn .button_nS9Yqn:active:not(.disabled_nS9Yqn) { box-shadow: var(--md-press) !important; }
-.backForwardButtons_nS9Yqn .disabled_nS9Yqn { color: var(--md-icon-disabled) !important; }
+.backForwardButtons_nS9Yqn .button_nS9Yqn:active:not(.disabled_nS9Yqn, [aria-disabled="true"]),
+.leading_3zSH5d :is(button, [role="button"]):not(:has(:is(button, [role="button"]))):not(.disabled_nS9Yqn, [aria-disabled="true"], :disabled):active { box-shadow: var(--md-press) !important; }
+.backForwardButtons_nS9Yqn .button_nS9Yqn:is(.disabled_nS9Yqn, [aria-disabled="true"]),
+.leading_3zSH5d :is(button, [role="button"]):is(.disabled_nS9Yqn, [aria-disabled="true"], :disabled) { color: var(--md-icon-disabled) !important; }
+/* Pfeile selbst gezeichnet, Discords Icon ist dünner und kleiner */
+.backForwardButtons_nS9Yqn .button_nS9Yqn > * { display: none !important; }
+.backForwardButtons_nS9Yqn .button_nS9Yqn::before {
+  content: "" !important;
+  width: 16px !important;
+  height: 16px !important;
+  background-color: currentColor !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000'%3E%3Cpath stroke-width='2' d='M15 8H2.5'/%3E%3Cpath stroke-width='1.6' d='M8 2.5 2.5 8 8 13.5'/%3E%3C/svg%3E") center / 16px 16px no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000'%3E%3Cpath stroke-width='2' d='M15 8H2.5'/%3E%3Cpath stroke-width='1.6' d='M8 2.5 2.5 8 8 13.5'/%3E%3C/svg%3E") center / 16px 16px no-repeat !important;
+}
+.backForwardButtons_nS9Yqn :is(.forward_nS9Yqn.button_nS9Yqn, .forward_nS9Yqn .button_nS9Yqn, .button_nS9Yqn:has(.forward_nS9Yqn))::before,
+.backForwardButtons_nS9Yqn:not(:has(.back_nS9Yqn, .forward_nS9Yqn)) .button_nS9Yqn:last-child::before { transform: scaleX(-1) !important; }
 
 /* Fensterknöpfe, gemessen an Steam: 32-px-Kästen, Rahmen #2e2e2f, 3 px Abstand,
  * 4 px zum rechten Rand. Jeder Knopf ist die Klickfläche über die volle Höhe,
