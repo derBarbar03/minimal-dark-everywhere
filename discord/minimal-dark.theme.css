@@ -1163,6 +1163,20 @@ body,
   color: var(--md-accent) !important;
 }
 .button_Y-8oZW.enabled_Y-8oZW:active { box-shadow: var(--md-press) !important; }
+/* Icons folgen der Farbe des Knopfs: grau, bei Hover im Akzent. Discord
+ * färbt sie über eine innere Hülle und Lottie-Variablen fest ein, deshalb
+ * erben hier alle inneren Teile. Stumm geschaltet bleibt rot. */
+:is(.voiceButtonsContainer_9U6LUN, .audioButtonParent_gKpIZP) :is(button, [role="button"]):not(.redGlow_Y-8oZW) {
+  color: var(--md-icon) !important;
+  transition: var(--md-transition) !important;
+}
+:is(.voiceButtonsContainer_9U6LUN, .audioButtonParent_gKpIZP) :is(button, [role="button"]):not(.redGlow_Y-8oZW, :disabled):hover {
+  color: var(--md-accent) !important;
+}
+:is(.button_Y-8oZW, .voiceButtonsContainer_9U6LUN :is(button, [role="button"]), .audioButtonParent_gKpIZP :is(button, [role="button"])):not(.redGlow_Y-8oZW) * {
+  color: inherit !important;
+  --__lottieIconColor: currentColor !important;
+}
 .button_Y-8oZW.redGlow_Y-8oZW { color: var(--md-red) !important; }
 .button_Y-8oZW.redGlow_Y-8oZW:hover { border-color: var(--md-red) !important; color: var(--md-red) !important; }
 .accountPopoutButton_g6VwXp { border-radius: var(--md-radius) !important; transition: var(--md-transition) !important; }
