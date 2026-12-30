@@ -2,7 +2,7 @@
 // @id              minimal-dark-caption-buttons
 // @name            Minimal Dark Fensterknöpfe
 // @description     Zeichnet Minimieren, Maximieren und Schließen im Minimal-Dark-Look: 32-px-Kästen mit 3 px Abstand. Fork von Caption Buttons Customizer.
-// @version         0.5.1
+// @version         0.5.2
 // @author          Minimal Dark (Fork von grn15RenS)
 // @license         MIT
 // @include         dwm.exe
@@ -2889,19 +2889,39 @@ typedef void (*ImgSetBmp_t)(void*, void*);
 static ImgSetBmp_t ImgSetBmp_Orig;
 static int LookupTall(void* img);
 
+// Slot for key in a table of button images. DWM never tells us when an image is freed, so
+// the tables fill up with images of closed windows. Once full, the entry remembered longest
+// ago gives way (images of open windows are remembered again on every layout pass).
+// Before 0.5.2 every new image fought over the last slot, and buttons of new windows lost their
+// height (minimize smaller and higher than the others). Call with the table's lock held exclusively.
+static const int kMdImgCap = 1024;
+static int MdTableSlot(void* const* keys, unsigned* stamps, int* n, unsigned* clock, void* key) {
+    int i = 0;
+    for (; i < *n; i++) if (keys[i] == key) break;
+    if (i == *n) {
+        if (*n < kMdImgCap) (*n)++;
+        else {
+            i = 0;
+            for (int j = 1; j < kMdImgCap; j++) if (stamps[j] - stamps[i] > 0x80000000u) i = j;   // oldest, wrap-safe
+        }
+    }
+    stamps[i] = ++(*clock);
+    return i;
+}
+
 // image -> background pair it shows (normal and bar object), so that the size hook can switch it
-static void* g_bgKey[256];
-static const void* g_bgSt0[256];
-static const void* g_bgSt3[256];
-static const void* g_bgUsed[256];
+static void* g_bgKey[kMdImgCap];
+static const void* g_bgSt0[kMdImgCap];
+static const void* g_bgSt3[kMdImgCap];
+static const void* g_bgUsed[kMdImgCap];
+static unsigned g_bgStamp[kMdImgCap];
+static unsigned g_bgClock = 0;
 static int g_bgN = 0;
 static SRWLOCK g_bgLock = SRWLOCK_INIT;
 
 static void RememberBg(void* img, const void* st0, const void* st3, const void* used) {
     AcquireSRWLockExclusive(&g_bgLock);
-    int i = 0;
-    for (; i < g_bgN; i++) if (g_bgKey[i] == img) break;
-    if (i == g_bgN) { if (g_bgN < 256) g_bgN++; else i = 255; }
+    int i = MdTableSlot(g_bgKey, g_bgStamp, &g_bgN, &g_bgClock, img);
     g_bgKey[i] = img; g_bgSt0[i] = st0; g_bgSt3[i] = st3; g_bgUsed[i] = used;
     ReleaseSRWLockExclusive(&g_bgLock);
 }
@@ -2942,16 +2962,16 @@ static void MdSyncBg(void* img, int tall) {
 }
 
 // image -> last glyph bitmap B set on it (to read the button role from its width)
-static void* g_imgKey[256];
-static const void* g_imgBmp[256];
+static void* g_imgKey[kMdImgCap];
+static const void* g_imgBmp[kMdImgCap];
+static unsigned g_imgStamp[kMdImgCap];
+static unsigned g_imgClock = 0;
 static int g_imgN = 0;
 static SRWLOCK g_imgLock = SRWLOCK_INIT;
 
 static void RememberImg(void* img, const void* bmp) {
     AcquireSRWLockExclusive(&g_imgLock);
-    int i = 0;
-    for (; i < g_imgN; i++) if (g_imgKey[i] == img) break;
-    if (i == g_imgN) { if (g_imgN < 256) g_imgN++; else i = 255; }
+    int i = MdTableSlot(g_imgKey, g_imgStamp, &g_imgN, &g_imgClock, img);
     g_imgKey[i] = img; g_imgBmp[i] = bmp;
     ReleaseSRWLockExclusive(&g_imgLock);
 }
@@ -2981,16 +3001,16 @@ static ImgSetSize_t ImgSetSize_Orig;
 static unsigned char g_seenW[256];   // button widths seen so far (index = width in px)
 // File Explorer: the glyph holders get the height of the tab row, remembered per image so that
 // size calls outside a layout pass (hover, pressed) keep it.
-static void* g_tallKey[256];
-static int g_tallVal[256];
+static void* g_tallKey[kMdImgCap];
+static int g_tallVal[kMdImgCap];
+static unsigned g_tallStamp[kMdImgCap];
+static unsigned g_tallClock = 0;
 static int g_tallN = 0;
 static SRWLOCK g_tallLock = SRWLOCK_INIT;
 
 static void RememberTall(void* img, int h) {
     AcquireSRWLockExclusive(&g_tallLock);
-    int i = 0;
-    for (; i < g_tallN; i++) if (g_tallKey[i] == img) break;
-    if (i == g_tallN) { if (g_tallN < 256) g_tallN++; else i = 255; }
+    int i = MdTableSlot(g_tallKey, g_tallStamp, &g_tallN, &g_tallClock, img);
     g_tallKey[i] = img; g_tallVal[i] = h;
     ReleaseSRWLockExclusive(&g_tallLock);
 }
@@ -3011,11 +3031,33 @@ static int LookupTall(void* img) {
 
 // A button image DWM sized outside any layout pass: we do not know its window yet. Ask DWM to
 // lay out all windows again (at most every 2 s); the size calls of that pass tell the window.
-static ULONGLONG g_lastMissRefresh = 0;
+// If a refresh ran less than 2 s ago, one more is queued for when the 2 s are over, so that an
+// image first seen just after a refresh does not keep the wrong height.
+static volatile ULONGLONG g_lastMissRefresh = 0;
+static PTP_TIMER g_missTimer = nullptr;
+static volatile LONG g_missQueued = 0;
+
+static VOID CALLBACK MissTimerCallback(PTP_CALLBACK_INSTANCE, PVOID, PTP_TIMER) {
+    InterlockedExchange(&g_missQueued, 0);
+    if (g_unloading) return;
+    g_lastMissRefresh = GetTickCount64();
+    LogCat(7, 160, L"[ButtonSize] queued DWM refresh for unknown images");
+    RequestDwmRefresh();
+}
+
 static void MdUnknownImage(void* img) {
     RememberTall(img, 0);   // only once per image
     ULONGLONG now = GetTickCount64();
-    if (now - g_lastMissRefresh < 2000) return;
+    ULONGLONG since = now - g_lastMissRefresh;
+    if (since < 2000) {
+        if (g_missTimer && !InterlockedExchange(&g_missQueued, 1)) {
+            LONGLONG due = -(LONGLONG)(2000 - since + 50) * 10000;   // relative, 100 ns units
+            FILETIME ft = {(DWORD)due, (DWORD)(due >> 32)};
+            SetThreadpoolTimer(g_missTimer, &ft, 0, 0);
+            LogCat(7, 160, L"[ButtonSize] img=%p unknown, DWM refresh queued", img);
+        }
+        return;
+    }
     g_lastMissRefresh = now;
     LogCat(7, 160, L"[ButtonSize] img=%p unknown, DWM refresh requested", img);
     RequestDwmRefresh();
@@ -3856,6 +3898,12 @@ void Wh_ModUninit() {
         CloseThreadpoolTimer(g_menuTimer);
         g_menuTimer = nullptr;
     }
+    if (g_missTimer) {
+        SetThreadpoolTimer(g_missTimer, nullptr, 0, 0);
+        WaitForThreadpoolTimerCallbacks(g_missTimer, TRUE);
+        CloseThreadpoolTimer(g_missTimer);
+        g_missTimer = nullptr;
+    }
     if (g_nudgeThread) {
         InterlockedExchange(&g_unloading, 1);
         WaitForSingleObject(g_nudgeThread, INFINITE);   // the thread checks g_unloading every 100 ms and sends at most two 300 ms messages
@@ -3963,6 +4011,7 @@ BOOL Wh_ModInit() {
 
     BOOL ok = WindhawkUtils::HookSymbols(udwm, udwmDllHooks, ARRAYSIZE(udwmDllHooks));
     if (ok) g_menuTimer = CreateThreadpoolTimer(MenuTimerCallback, nullptr, nullptr);
+    if (ok) g_missTimer = CreateThreadpoolTimer(MissTimerCallback, nullptr, nullptr);
     g_hasPosHook = (PosAndSizes_Orig != nullptr);
     DeriveHwndOffset();
 
