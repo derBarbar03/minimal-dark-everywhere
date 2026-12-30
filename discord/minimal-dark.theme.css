@@ -80,12 +80,12 @@
   --md-accent-tint: color-mix(in srgb, var(--md-accent) 22%, var(--md-bg));
   --md-accent-soft: color-mix(in srgb, var(--md-accent) 12%, transparent);
   --md-text-disabled: color-mix(in srgb, var(--md-text-muted) 45%, var(--md-bg));
+  --md-group-text: color-mix(in srgb, var(--md-accent) 40%, var(--md-text-soft));
   --md-close-hover: #721e2c;           /* Schließen bei Hover, gemessen */
   --md-ease: .25s ease-out;
   --md-transition: color var(--md-ease), background-color var(--md-ease), border-color var(--md-ease), outline-color var(--md-ease), box-shadow var(--md-ease);
   --md-press: inset 0 0 8px #000000c2;
   --md-fade: linear-gradient(90deg, var(--md-surface) 0%, var(--md-surface) 50%, transparent 100%);
-  --md-group: linear-gradient(90deg, var(--md-border) 0%, var(--md-border) 40%, transparent 100%);
   --md-box: 32px;
   --md-header: 48px;         /* Kopfzeilen über Kanalliste und Chat */
   --md-gap: 3px;
@@ -674,19 +674,18 @@ body,
 .interactive_zln_tS.interactiveSelected_zln_tS,
 .interactive_zln_tS.interactiveSelected_zln_tS * { color: var(--md-accent) !important; }
 
-/* Kategorien wie die Gruppenköpfe der Spieleliste */
+/* Kategorien: gleiche Fläche wie der Rest, Schrift mit orangem Stich,
+ * bei Hover ganz im Akzent */
 .mainContent_yOdhm_ {
-  background: var(--md-group) !important;
-  border-top: 1px solid var(--md-border) !important;
-  border-bottom: 1px solid var(--md-border) !important;
-  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
 }
 .mainContent_yOdhm_ .name_yOdhm_ {
-  color: var(--md-text-soft) !important;
+  color: var(--md-group-text) !important;
   font-size: 12px !important;
   transition: var(--md-transition) !important;
 }
-.mainContent_yOdhm_ .icon_yOdhm_ { color: var(--md-icon) !important; }
+.mainContent_yOdhm_ .icon_yOdhm_ { color: var(--md-group-text) !important; transition: var(--md-transition) !important; }
 .mainContent_yOdhm_:hover .name_yOdhm_,
 .mainContent_yOdhm_:hover .icon_yOdhm_ { color: var(--md-accent) !important; }
 
@@ -789,31 +788,37 @@ body,
 .tabBar_zrUwGA .addFriend_zrUwGA:hover { background: var(--md-accent) !important; color: #fff !important; }
 
 
-/* Offene Tabs: Kästen wie die Reiter in Steam, X nur bei Hover. Der aktive Tab
- * hat Rahmen und Text im Akzent, dazu eine Linie im Akzent mit fester Länge:
+/* Offene Tabs wie die Tabs im Firefox-Theme: Leiste #191919, Tabs als Kästen
+ * #121212 mit Linie #262626, X nur bei Hover. Der aktive Tab behält den grauen
+ * Rahmen, Text und eine Linie sind im Akzent. Die Linie hat eine feste Länge:
  * mittig, 12 px Abstand zu den Seiten, 2 px über der unteren Rahmenlinie. */
+.tabBar_lg7KTV { background-color: var(--md-bar) !important; }
 .tab_ve0N80 {
   position: relative !important;
   box-sizing: border-box !important;
   background: var(--md-bg) !important;
   border: 1px solid var(--md-border) !important;
   border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  outline: none !important;
   color: var(--md-text-muted) !important;
   transition: var(--md-transition) !important;
 }
+.tab_ve0N80::before { display: none !important; }
 .tab_ve0N80 .tabButton_ve0N80 {
   background: transparent !important;
-  border-color: transparent !important;
+  border: none !important;
+  outline: none !important;
   box-shadow: none !important;
   color: inherit !important;
 }
 .tab_ve0N80 :is(.channelName_ve0N80, .iconWrapper_ve0N80) { color: inherit !important; }
-.tab_ve0N80:hover,
-.tab_ve0N80.tabActive_ve0N80,
-.tab_ve0N80:has(.tabActive_ve0N80) {
+.tab_ve0N80:hover {
   border-color: var(--md-accent) !important;
   color: var(--md-accent) !important;
 }
+.tab_ve0N80.tabActive_ve0N80,
+.tab_ve0N80:has(.tabActive_ve0N80) { color: var(--md-accent) !important; }
 .tab_ve0N80:active { box-shadow: var(--md-press) !important; }
 .tab_ve0N80.tabActive_ve0N80::after,
 .tab_ve0N80:has(.tabActive_ve0N80)::after {
