@@ -555,6 +555,15 @@ body,
 .page_pog62O,
 .chat_z_gUBg,
 .chatContent_z_gUBg { background: var(--md-bg) !important; }
+/* Discord zieht über dem Chat eine eigene Rahmenlinie, über der Kanalliste
+ * nicht. Ohne sie beginnen beide Spalten auf derselben Höhe, und die Linien
+ * unter Servername und Kanalname liegen auf einer Pixelzeile. */
+.page_pog62O,
+.chat_z_gUBg,
+.subtitleContainer_z_gUBg {
+  border-top: none !important;
+  border-top-left-radius: 0 !important;
+}
 .guilds_pog62O {
   background: var(--md-bg) !important;
   border-right: 1px solid var(--md-border) !important;
