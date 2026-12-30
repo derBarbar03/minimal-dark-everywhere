@@ -1,0 +1,74 @@
+/* Minimal Dark für Firefox · Farben und Form
+ *
+ * Die einzige Datei, die du anpassen musst. userChrome.css und
+ * userContent.css lesen alle Werte von hier.
+ * Nach einer Änderung Firefox neu starten.
+ */
+
+:root {
+  /* Akzent -----------------------------------------------------------------
+   * Nimm dieselbe Farbe wie das Theme aus dem Pack, das du in about:addons
+   * aktiviert hast. Genau eine Zeile darf aktiv sein.                       */
+  --md-accent: #ca5010 !important;        /* Orange · Standard */
+  /* --md-accent: AccentColor !important; */  /* Windows-Farbe   */
+  /* --md-accent: #e81123 !important; */      /* Rot             */
+  /* --md-accent: #e3008c !important; */      /* Pink            */
+  /* --md-accent: #8764b8 !important; */      /* Lila            */
+  /* --md-accent: #0078d4 !important; */      /* Blau            */
+  /* --md-accent: #0099bc !important; */      /* Cyan            */
+  /* --md-accent: #10893e !important; */      /* Grün            */
+  /* --md-accent: #ffb900 !important; */      /* Gold            */
+
+  /* Ecken: 5px "Rounded" · 0px "Square" · 10px "More rounded" */
+  --md-radius: 5px !important;
+  /* Ecken der Tabs, eigener Wert. 5px wie im Theme · 0px = eckig */
+  --md-tab-radius: 5px !important;
+
+  /* Flächen */
+  --md-bg: #121212 !important;          /* Hintergrund */
+  --md-bar: #191919 !important;         /* Leiste      */
+  --md-surface: #1e1e1e !important;     /* Fläche      */
+  --md-border: #262626 !important;      /* Linie       */
+  --md-hover: #2e2e2f !important;       /* Hover hell  */
+  --md-card: #141414 !important;
+  --md-card-hover: #181818 !important;
+  --md-menu-border: #393939 !important;
+  --md-deep: #0c0c0c !important;
+
+  /* Text */
+  --md-text: #dcdcdc !important;
+  --md-text-input: #dfe3e6 !important;
+  --md-text-strong: #ffffff !important;
+  --md-text-soft: #b9bec4 !important;
+  --md-text-muted: #8b929a !important;
+  /* Lesezeichen: wie die Reiter-Schrift in Steam */
+  --md-text-bookmark: #8b929a !important;
+
+  /* Status */
+  --md-running: #06e39d !important;
+  --md-progress: #21d083 !important;
+  --md-blue: #2699ff !important;
+  --md-red: #f12446 !important;
+  --md-yellow: #ffc82c !important;
+
+  /* Abgeleitet, nicht ändern */
+  --md-accent-tint: color-mix(in srgb, var(--md-accent) 22%, var(--md-bg)) !important;
+  --md-accent-select: color-mix(in srgb, var(--md-accent) 40%, transparent) !important;
+  --md-ease: .25s ease-out !important;
+  --md-press: inset 0 0 8px #000000c2 !important;
+  --md-popup-shadow: 1px 8px 32px 1px #0009 !important;
+  --md-fade: linear-gradient(90deg, var(--md-surface) 0%, var(--md-surface) 50%, transparent 100%) !important;
+  --md-font: "Motiva Sans", "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* OLED-Variante: Kommentarzeichen um diesen Block entfernen
+:root {
+  --md-bg: #000000 !important;
+  --md-bar: #080808 !important;
+  --md-surface: #141414 !important;
+  --md-border: #181818 !important;
+  --md-card: #080808 !important;
+  --md-card-hover: #101010 !important;
+  --md-deep: #000000 !important;
+}
+*/

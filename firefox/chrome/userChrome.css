@@ -1,0 +1,1206 @@
+/* Minimal Dark für Firefox · Browser-Oberfläche
+ *
+ * Stil nach dem Steam-Theme "Minimal Dark" von SaiyajinK.
+ * Farben und Ecken stehen in md-farben.css.
+ */
+
+@import url("md-farben.css");
+
+/* =========================================================================
+ * 1. Firefox-Variablen auf Minimal Dark setzen
+ * ========================================================================= */
+
+:root {
+  accent-color: var(--md-accent) !important;
+  scrollbar-color: var(--md-border) transparent !important;
+
+  /* Fenster und Leisten */
+  --toolbox-background-color: var(--md-bar) !important;
+  --toolbox-background-color-inactive: var(--md-bg) !important;
+  --toolbox-text-color: var(--md-text) !important;
+  --toolbox-text-color-inactive: var(--md-text-muted) !important;
+  --toolbar-background-color: var(--md-bg) !important;
+  --toolbar-bgcolor: var(--md-bg) !important;
+  --toolbar-text-color: var(--md-text) !important;
+  --toolbar-color: var(--md-text) !important;
+  --tabs-navbar-separator-color: var(--md-border) !important;
+  --chrome-content-separator-color: var(--md-border) !important;
+  --toolbarseparator-color: var(--md-border) !important;
+  --content-area-shadow: none !important;
+  --tabpanel-background-color: var(--md-bg) !important;
+
+  /* Schaltflächen der Leisten */
+  --toolbarbutton-border-radius: var(--md-radius) !important;
+  --toolbarbutton-icon-fill: var(--md-text-muted) !important;
+  --toolbarbutton-icon-fill-hover: var(--md-accent) !important;
+  --toolbarbutton-icon-fill-attention: var(--md-accent) !important;
+  --toolbarbutton-background-color: transparent !important;
+  --toolbarbutton-background-color-hover: var(--md-bar) !important;
+  --toolbarbutton-background-color-active: var(--md-bar) !important;
+  --toolbarbutton-hover-background: var(--md-bar) !important;
+  --toolbarbutton-active-background: var(--md-bar) !important;
+  --toolbarbutton-outline-color: transparent !important;
+  --toolbarbutton-outline-color-hover: var(--md-accent) !important;
+  --toolbarbutton-outline-color-active: var(--md-accent) !important;
+  --toolbarbutton-outline-color-selected: var(--md-accent) !important;
+
+  /* Adressleiste */
+  --toolbar-field-background-color: var(--md-border) !important;
+  --toolbar-field-background-color-focus: var(--md-bar) !important;
+  --toolbar-field-text-color: var(--md-text-input) !important;
+  --toolbar-field-text-color-focus: var(--md-text-input) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-border-color-focus: transparent !important;
+  --lwt-toolbar-field-highlight: var(--md-accent-select) !important;
+  --lwt-toolbar-field-highlight-text: var(--md-text-strong) !important;
+  --urlbar-box-background-color: var(--md-bg) !important;
+  --urlbar-box-background-color-hover: var(--md-surface) !important;
+  --urlbar-box-background-color-active: var(--md-surface) !important;
+  --urlbar-box-text-color: var(--md-accent) !important;
+  --urlbar-box-text-color-hover: var(--md-accent) !important;
+  --urlbar-box-text-color-active: var(--md-accent) !important;
+  --urlbarview-background-color-hover: transparent !important;
+  --urlbarview-background-color-selected: transparent !important;
+  --urlbarview-text-color-selected: var(--md-accent) !important;
+  --urlbarview-separator-color: var(--md-border) !important;
+  --urlbarview-text-color-secondary: var(--md-text-muted) !important;
+  --urlbarview-text-color-action: var(--md-text-muted) !important;
+
+  /* Tabs */
+  --tab-border-radius: var(--md-tab-radius) !important;
+  --tab-min-height: 32px !important;
+  --tab-margin-block: 4px !important;
+  --tab-background-color: var(--md-bg) !important;
+  --tab-background-color-hover: var(--md-bg) !important;
+  --tab-background-color-selected: var(--md-bg) !important;
+  --tab-text-color: var(--md-text-muted) !important;
+  --tab-text-color-hover: var(--md-accent) !important;
+  --tab-text-color-selected: var(--md-accent) !important;
+  --tab-border-color: var(--md-border) !important;
+  --tab-border-color-hover: var(--md-accent) !important;
+  --tab-border-color-selected: var(--md-border) !important;
+  --tab-border-color-accent: linear-gradient(var(--md-border), var(--md-border)) !important;
+  --tab-box-shadow-selected: none !important;
+  --tab-icon-fill-loading: var(--md-accent) !important;
+  --tab-dragover-outline-color: var(--md-accent) !important;
+
+  /* Menüs und Panels */
+  --panel-background-color: var(--md-bg) !important;
+  --panel-background: var(--md-bg) !important;
+  --panel-text-color: var(--md-text) !important;
+  --panel-color: var(--md-text) !important;
+  --panel-border-color: var(--md-menu-border) !important;
+  --panel-border-radius: var(--md-radius) !important;
+  --panel-separator-color: var(--md-border) !important;
+  --panel-icon-fill: var(--md-text-soft) !important;
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0px !important;
+  --arrowpanel-background: var(--md-bg) !important;
+  --arrowpanel-color: var(--md-text) !important;
+  --arrowpanel-border-color: var(--md-menu-border) !important;
+  --arrowpanel-border-radius: var(--md-radius) !important;
+  --menuitem-border-radius: 0 !important;
+  --menu-background-color: var(--md-border) !important;
+  --menu-color: var(--md-text) !important;
+  --menu-border-color: var(--md-menu-border) !important;
+  --menuitem-hover-background-color: var(--md-bar) !important;
+
+  /* Seitenleiste */
+  --sidebar-background-color: var(--md-bg) !important;
+  --sidebar-text-color: var(--md-text) !important;
+  --sidebar-border-color: var(--md-border) !important;
+
+  /* Hinweiskästen, z. B. Anmelden bei Sync */
+  --promo-background-color-vibrant: var(--md-bar) !important;
+  --promo-border-color-vibrant: var(--md-border) !important;
+  --promo-message-text-color-vibrant: var(--md-text) !important;
+  --promo-border-radius: var(--md-radius) !important;
+
+  /* Design-Tokens, gelten auch in Panels und Dialogen */
+  --color-accent-primary: var(--md-accent) !important;
+  --color-accent-primary-hover: var(--md-accent) !important;
+  --color-accent-primary-active: var(--md-accent) !important;
+  --color-accent-primary-selected: var(--md-accent) !important;
+  --focus-outline-color: var(--md-accent) !important;
+  --link-color: var(--md-accent) !important;
+  --link-color-hover: var(--md-accent) !important;
+  --link-color-active: var(--md-accent) !important;
+  --text-color: var(--md-text) !important;
+  --text-color-deemphasized: var(--md-text-muted) !important;
+  --background-color-canvas: var(--md-bg) !important;
+  --background-color-box: var(--md-bg) !important;
+  --border-color: var(--md-border) !important;
+  --border-color-card: var(--md-border) !important;
+  --border-color-deemphasized: var(--md-border) !important;
+  --border-color-interactive: var(--md-border) !important;
+  --border-color-interactive-hover: var(--md-accent) !important;
+  --border-color-interactive-active: var(--md-accent) !important;
+  --border-color-selected: var(--md-accent) !important;
+  --border-radius-small: var(--md-radius) !important;
+  --border-radius-medium: var(--md-radius) !important;
+  --border-radius-large: var(--md-radius) !important;
+  --border-radius-xlarge: var(--md-radius) !important;
+  --card-background-color: var(--md-card) !important;
+  --card-border-color: var(--md-border) !important;
+  --card-box-shadow: none !important;
+  --input-background-color: var(--md-border) !important;
+  --input-border-color: transparent !important;
+  --input-text-color: var(--md-text-input) !important;
+  --input-border-radius: var(--md-radius) !important;
+
+  --button-border-radius: var(--md-radius) !important;
+  --button-background-color: var(--md-bg) !important;
+  --button-background-color-hover: var(--md-surface) !important;
+  --button-background-color-active: var(--md-surface) !important;
+  --button-background-color-selected: var(--md-bar) !important;
+  --button-text-color: var(--md-text) !important;
+  --button-text-color-hover: var(--md-accent) !important;
+  --button-text-color-active: var(--md-text-strong) !important;
+  --button-text-color-selected: var(--md-accent) !important;
+  --button-border-color: var(--md-border) !important;
+  --button-border-color-hover: var(--md-accent) !important;
+  --button-border-color-active: var(--md-accent) !important;
+  --button-border-color-selected: var(--md-accent) !important;
+  --button-background-color-primary: var(--md-hover) !important;
+  --button-background-color-primary-hover: var(--md-accent) !important;
+  --button-background-color-primary-active: var(--md-accent) !important;
+  --button-text-color-primary: var(--md-accent) !important;
+  --button-text-color-primary-hover: var(--md-text-strong) !important;
+  --button-text-color-primary-active: var(--md-text-strong) !important;
+  --button-border-color-primary: transparent !important;
+  --button-border-color-primary-hover: transparent !important;
+  --button-background-color-ghost-hover: var(--md-surface) !important;
+  --button-text-color-ghost-hover: var(--md-accent) !important;
+}
+
+:root,
+menupopup,
+panel,
+tooltip {
+  font-family: var(--md-font) !important;
+}
+
+/* =========================================================================
+ * 2. Kopfleiste mit Tabs · #191919
+ * ========================================================================= */
+
+#navigator-toolbox {
+  background: var(--md-bar) !important;
+  border-bottom: 1px solid var(--md-border) !important;
+}
+
+#TabsToolbar,
+#titlebar {
+  background: var(--md-bar) !important;
+}
+
+/* Tabs wie die Reiter in Steam: alle gleich als Kasten, Fläche #121212,
+   Rahmen #262626, 32 px hoch, 3 px Abstand. Der aktive Tab hat keinen
+   Akzentrahmen, nur Text in Akzent und eine Linie genau unter dem Text. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
+  padding-inline: 1.5px !important;
+}
+
+.tabbrowser-tab {
+  color: var(--md-text-muted) !important;
+}
+
+.tab-label {
+  font-size: 14px !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-content {
+  padding-inline: 10px !important;
+}
+
+.tabbrowser-tab .tab-background {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-tab-radius) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color var(--md-ease), box-shadow var(--md-ease) !important;
+}
+
+.tabbrowser-tab .tab-label,
+.tabbrowser-tab .tab-content {
+  transition: color var(--md-ease) !important;
+}
+
+/* Hover: Rahmen und Text im Akzent */
+.tabbrowser-tab:hover > .tab-stack > .tab-background {
+  border-color: var(--md-accent) !important;
+}
+
+.tabbrowser-tab:hover .tab-label {
+  color: var(--md-accent) !important;
+}
+
+/* Ausgewählt: Text im Akzent und eine Linie mit fester Länge, mittig mit
+   12 px Abstand zu den Seiten und 2 px über dem unteren Rand. Sie liegt
+   unter dem Schließen-Knopf und wird nie von ihm überdeckt. */
+.tabbrowser-tab:is([selected], [multiselected]) .tab-label {
+  color: var(--md-accent) !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab .tab-background[selected] {
+  background:
+    linear-gradient(var(--md-accent), var(--md-accent)) no-repeat center bottom 2px / calc(100% - 24px) 1px,
+    var(--md-bg) !important;
+}
+
+.tabbrowser-tab .tab-background[multiselected]:not([selected]) {
+  background: var(--md-accent-tint) !important;
+}
+
+/* Gedrückt */
+.tabbrowser-tab:hover:active > .tab-stack > .tab-background {
+  box-shadow: var(--md-press) !important;
+}
+
+.tabbrowser-tab:hover:active .tab-label {
+  color: var(--md-text-strong) !important;
+}
+
+/* Schließen-Knopf: nur sichtbar, solange die Maus über dem Tab ist */
+.tab-close-button {
+  border-radius: var(--md-tab-radius) !important;
+  fill: var(--md-text-soft) !important;
+  transition: var(--md-ease) !important;
+}
+
+.tabbrowser-tab:not(:hover) .tab-close-button {
+  opacity: 0 !important;
+}
+
+.tab-close-button:hover {
+  background-color: var(--md-surface) !important;
+  fill: var(--md-accent) !important;
+}
+
+/* Kontext-Linie von Containern und Gruppen dünn halten */
+.tab-context-line {
+  height: 1px !important;
+}
+
+/* Tab-Gruppen: Beschriftung in denselben Ecken */
+.tab-group-label {
+  border-radius: var(--md-radius) !important;
+}
+
+/* Fensterknöpfe wie in Steam: 32 px Kästen, Fläche #121212, Rahmen #2e2e2f,
+   3 px Abstand, 12-px-Icons aus 1-px-Linien */
+.titlebar-buttonbox-container,
+.titlebar-buttonbox {
+  align-self: stretch !important;
+  align-items: center !important;
+}
+
+.titlebar-buttonbox {
+  gap: 3px !important;
+  padding-inline: 6px 0 !important;
+}
+
+.titlebar-button {
+  appearance: none !important;
+  box-sizing: border-box !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--md-bg) !important;
+  border: 1px solid var(--md-hover) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-text-muted) !important;
+  transition: background-color var(--md-ease), border-color var(--md-ease), color var(--md-ease), box-shadow var(--md-ease) !important;
+}
+
+.titlebar-button > .toolbarbutton-icon {
+  list-style-image: none !important;
+  background: currentColor !important;
+  width: 12px !important;
+  min-width: 12px !important;
+  height: 12px !important;
+  min-height: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  mask: var(--md-window-icon) center / 12px 12px no-repeat !important;
+}
+
+.titlebar-min {
+  --md-window-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><rect x='0' y='6' width='12' height='1'/></svg>");
+}
+
+.titlebar-max {
+  --md-window-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black'><rect x='1.5' y='1.5' width='9' height='9'/></svg>");
+}
+
+.titlebar-restore {
+  --md-window-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black'><path d='M3.5 3V.5h8v8H9'/><rect x='.5' y='3.5' width='8' height='8'/></svg>");
+}
+
+.titlebar-close {
+  --md-window-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='black'><path d='M1 1l10 10M11 1L1 11'/></svg>");
+}
+
+.titlebar-button:hover {
+  background-color: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+/* Schließen beim Hover wie in Steam: dunkelrote Fläche, roter Rahmen,
+   weißes und kräftigeres X */
+.titlebar-close:hover {
+  color: var(--md-text-strong) !important;
+}
+
+.titlebar-button:hover:active {
+  box-shadow: var(--md-press) !important;
+}
+
+/* Schließen: Die klickbare Fläche reicht bis in die rechte obere Ecke, damit
+   ein Klick ganz in die Ecke Firefox schließt. Der sichtbare Kasten liegt als
+   eigene Ebene an derselben Stelle wie vorher, 32 px groß und 4 px vom Rand. */
+.titlebar-close {
+  position: relative !important;
+  isolation: isolate !important;
+  align-self: stretch !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 4px 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.titlebar-close::before {
+  content: "" !important;
+  position: absolute !important;
+  top: calc(50% - 16px) !important;
+  left: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  box-sizing: border-box !important;
+  background-color: var(--md-bg) !important;
+  border: 1px solid var(--md-hover) !important;
+  border-radius: var(--md-radius) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  transition: background-color var(--md-ease), border-color var(--md-ease), box-shadow var(--md-ease) !important;
+}
+
+/* Das X als eigene Ebene über dem Kasten. Das eigentliche Icon bleibt für
+   das Layout stehen, wird aber nicht gezeigt. */
+.titlebar-close > .toolbarbutton-icon {
+  opacity: 0 !important;
+}
+
+.titlebar-close::after {
+  content: "" !important;
+  position: absolute !important;
+  top: calc(50% - 6px) !important;
+  left: 10px !important;
+  width: 12px !important;
+  height: 12px !important;
+  background-color: currentColor !important;
+  mask: var(--md-window-icon) center / 12px 12px no-repeat !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.titlebar-close:hover {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.titlebar-close:hover::before {
+  background-color: color-mix(in srgb, var(--md-red) 42%, var(--md-bar)) !important;
+  border-color: var(--md-red) !important;
+}
+
+.titlebar-close:hover::after {
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='black' stroke-width='1.6'><path d='M.8 .8l10.4 10.4M11.2 .8L.8 11.2'/></svg>") !important;
+}
+
+.titlebar-close:hover:active::before {
+  box-shadow: var(--md-press) !important;
+}
+
+/* Plus für neue Tabs, Firefox View und Tab-Liste im selben Stil wie die
+   Knöpfe der Navigationsleiste: Kasten #121212, Rahmen #262626, 32 px */
+#TabsToolbar :is(#firefox-view-button, #tabs-newtab-button, #new-tab-button, #alltabs-button) {
+  padding-block: 0 !important;
+  padding-inline: 1.5px !important;
+  margin: 0 !important;
+  align-self: center !important;
+}
+
+#TabsToolbar :is(#firefox-view-button, #tabs-newtab-button, #new-tab-button, #alltabs-button) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  box-sizing: border-box !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 8px !important;
+  background-color: var(--md-bg) !important;
+  outline: 1px solid var(--md-border) !important;
+  outline-offset: -1px !important;
+  border-radius: var(--md-radius) !important;
+}
+
+#TabsToolbar :is(#firefox-view-button, #tabs-newtab-button, #new-tab-button, #alltabs-button):not([disabled]):is(:hover, [open], [checked]) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: var(--md-surface) !important;
+  outline-color: var(--md-accent) !important;
+}
+
+/* =========================================================================
+ * 3. Navigationsleiste und Lesezeichen · #121212
+ * ========================================================================= */
+
+#nav-bar,
+#PersonalToolbar {
+  background: var(--md-bg) !important;
+  color: var(--md-text) !important;
+  box-shadow: none !important;
+}
+
+#nav-bar {
+  border-top: 1px solid var(--md-border) !important;
+}
+
+/* Schaltflächen: Icon grau. Hover: Rahmen und Icon im Akzent */
+toolbar .toolbarbutton-1 > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
+  outline: 1px solid transparent !important;
+  outline-offset: -1px !important;
+  border-radius: var(--md-radius) !important;
+  transition: background-color var(--md-ease), outline-color var(--md-ease), box-shadow var(--md-ease) !important;
+}
+
+/* Icons grau wie die Pfeile in Steam, beim Hover im Akzent.
+   Ausnahmen: Lesezeichen-Icons und die Icons in der Adressleiste bleiben im
+   Akzent, siehe dort. */
+toolbar .toolbarbutton-1 {
+  fill: var(--md-text-muted) !important;
+  color: var(--md-text-muted) !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
+  background-color: var(--md-bar) !important;
+  outline-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):hover {
+  fill: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):is([open], [checked]) > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
+  background-color: var(--md-bar) !important;
+  outline-color: var(--md-accent) !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):is([open], [checked]) {
+  fill: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):hover:active > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
+  box-shadow: var(--md-press) !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):hover:active {
+  fill: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+/* Alle übrigen Knöpfe der Navigationsleiste im selben Stil wie die Pfeile:
+   Kasten #121212 mit Rahmen #262626, 3 px Abstand. Gezeichnet wird auf dem
+   inneren 32-px-Kasten, den Firefox sonst nur beim Hover füllt. */
+#nav-bar .toolbarbutton-1:not(#back-button, #forward-button, #reload-button, #stop-button) {
+  padding-block: 0 !important;
+  padding-inline: 1.5px !important;
+  align-self: center !important;
+}
+
+#nav-bar .toolbarbutton-1:not(#back-button, #forward-button, #reload-button, #stop-button) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: var(--md-bg) !important;
+  outline: 1px solid var(--md-border) !important;
+  outline-offset: -1px !important;
+  border-radius: var(--md-radius) !important;
+}
+
+#nav-bar .toolbarbutton-1:not(#back-button, #forward-button, #reload-button, #stop-button, [disabled]):is(:hover, [open], [checked]) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: var(--md-surface) !important;
+  outline-color: var(--md-accent) !important;
+}
+
+/* Zurück, Vor, Neu laden und Stopp wie die Pfeile in Steam: 32 px Kästen,
+   Fläche #121212, Rahmen #262626, 3 px Abstand, 16-px-Icons aus 2-px-Linien
+   in #8b929a, deaktiviert #2e2e2f */
+#nav-bar :is(#back-button, #forward-button, #reload-button, #stop-button) {
+  align-self: center !important;
+  box-sizing: border-box !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-text-muted) !important;
+  fill: var(--md-text-muted) !important;
+  transition: background-color var(--md-ease), border-color var(--md-ease), color var(--md-ease), box-shadow var(--md-ease) !important;
+}
+
+#nav-bar :is(#back-button, #forward-button) {
+  margin-inline-end: 3px !important;
+}
+
+#nav-bar :is(#back-button, #forward-button, #reload-button, #stop-button) > .toolbarbutton-icon,
+#nav-bar :is(#back-button, #forward-button, #reload-button, #stop-button):is(:hover, :hover:active, [open], [checked]) > .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style-image: none !important;
+  background: currentColor !important;
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  mask: var(--md-nav-icon) center / 16px 16px no-repeat !important;
+}
+
+/* Firefox' Lade-Animation am Neu-laden-Knopf ausblenden */
+#nav-bar :is(#reload-button, #stop-button) > .toolbarbutton-animatable-box {
+  display: none !important;
+}
+
+#back-button {
+  --md-nav-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'><path d='M8.6 1.4 2 8l6.6 6.6M2 8h14'/></svg>");
+}
+
+#forward-button {
+  --md-nav-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'><path d='M7.4 1.4 14 8l-6.6 6.6M14 8H0'/></svg>");
+}
+
+#reload-button {
+  --md-nav-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'><path d='M13.2 9.5A5.5 5.5 0 1 1 11.6 3.9'/><path d='M14 1v4.5H9.5' stroke-linejoin='miter'/></svg>");
+}
+
+#stop-button {
+  --md-nav-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'><path d='M3 3l10 10M13 3L3 13'/></svg>");
+}
+
+#nav-bar :is(#back-button, #forward-button, #reload-button, #stop-button):not([disabled]):is(:hover, [open]) {
+  background-color: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+}
+
+#nav-bar :is(#back-button, #forward-button, #reload-button, #stop-button):not([disabled]):hover:active {
+  box-shadow: var(--md-press) !important;
+}
+
+#nav-bar :is(#back-button, #forward-button, #reload-button, #stop-button)[disabled] {
+  color: var(--md-hover) !important;
+  fill: var(--md-hover) !important;
+  opacity: 1 !important;
+}
+
+/* Lesezeichen: Icons im Akzent, Text grau wie in Steam. Hover: Rahmen und Text im Akzent */
+#PersonalToolbar toolbarbutton.bookmark-item:not(.subviewbutton) {
+  font-size: 12px !important;
+  color: var(--md-text-bookmark) !important;
+  fill: var(--md-accent) !important;
+  background: transparent !important;
+  outline: 1px solid transparent !important;
+  outline-offset: -1px !important;
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-ease) !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item:not(.subviewbutton, [disabled]):is(:hover, [open]) {
+  background: var(--md-bar) !important;
+  color: var(--md-accent) !important;
+  outline-color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item:not(.subviewbutton, [disabled]):hover:active {
+  color: var(--md-accent) !important;
+  box-shadow: var(--md-press) !important;
+}
+
+/* =========================================================================
+ * 4. Adressleiste: Suchfeld, #262626 ohne Rahmen, Akzentkante links
+ * ========================================================================= */
+
+/* Beim Klick nicht größer werden und keinen zusätzlichen Rahmen zeichnen */
+#urlbar,
+.urlbar {
+  --urlbar-background-overhang-open: 0px !important;
+  --urlbar-input-growth-open-inline: 0px !important;
+  --urlbar-input-growth-open-block: 0px !important;
+  --urlbar-input-container-outline-open: none !important;
+  --urlbar-input-container-outline-open-focused: none !important;
+  --urlbar-background-outline-focused: none !important;
+  --urlbar-background-border-radius: var(--md-radius) !important;
+  --urlbar-background-border-top-radius-open: var(--md-radius) !important;
+  --urlbarview-joint-background-outset-inline: 0px !important;
+  --urlbarview-margin-inline: 0px !important;
+}
+
+#urlbar .urlbar-input-container {
+  outline: none !important;
+}
+
+#urlbar .urlbarView-background {
+  inset-inline: 0 !important;
+}
+
+#urlbar > .urlbar-background,
+#searchbar {
+  background-color: var(--md-border) !important;
+  /* Rahmen in Ruhe durchsichtig statt in Textfarbe, sonst blitzt er beim
+     Öffnen kurz hell auf */
+  border: 1px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: background-color var(--md-ease), border-color var(--md-ease) !important;
+}
+
+/* Hover und Fokus: rundum ein Rahmen im Akzent */
+#urlbar:not([focused]):hover > .urlbar-background,
+#searchbar:hover {
+  background-color: var(--md-hover) !important;
+  border-color: var(--md-accent) !important;
+}
+
+#urlbar[focused] > .urlbar-background,
+#searchbar:focus-within {
+  background-color: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+}
+
+/* Aufgeklappt: Feld und Liste als eine Fläche #1e1e1e mit einem
+   durchgehenden Rahmen im Akzent um beides, ohne Schatten */
+#urlbar:is([open], [popover-open]) > .urlbar-background {
+  background-color: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  border-bottom-color: transparent !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#urlbar .urlbarView-background {
+  background-color: var(--md-surface) !important;
+  border: 1px solid var(--md-accent) !important;
+  border-top: none !important;
+  box-shadow: none !important;
+  border-radius: 0 0 var(--md-radius) var(--md-radius) !important;
+}
+
+#urlbar .urlbar-input,
+#searchbar .searchbar-textbox {
+  color: var(--md-text-input) !important;
+  font-weight: 300 !important;
+}
+
+#urlbar .urlbar-input::placeholder,
+#searchbar .searchbar-textbox::placeholder {
+  color: var(--md-text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* Ergebniszeilen wie Listenzeilen: Hover mit Ausblend-Verlauf */
+.urlbarView-row {
+  border-left: 1px solid transparent !important;
+  transition: var(--md-ease) !important;
+}
+
+.urlbarView-row > .urlbarView-row-inner {
+  border-radius: var(--md-radius) !important;
+}
+
+.urlbarView-row:not([selected]):hover > .urlbarView-row-inner {
+  background: var(--md-fade) !important;
+  color: var(--md-text-strong) !important;
+}
+
+.urlbarView-row[selected] > .urlbarView-row-inner,
+.urlbarView-row-inner[selected] {
+  background: linear-gradient(90deg, var(--md-bar) 0%, var(--md-bar) 50%, transparent 100%) !important;
+  color: var(--md-accent) !important;
+  box-shadow: inset 1px 0 0 var(--md-accent) !important;
+}
+
+.urlbarView-row[selected] :is(.urlbarView-title, .urlbarView-url, .urlbarView-action) {
+  color: var(--md-accent) !important;
+}
+
+.urlbarView-url {
+  color: var(--md-text-muted) !important;
+}
+
+/* Knopf "Zum Tab wechseln" in den Vorschlägen */
+.urlbarView-action.urlbarView-switchToTab {
+  border-color: var(--md-menu-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-text-soft) !important;
+  fill: var(--md-text-soft) !important;
+  transition: var(--md-ease) !important;
+}
+
+.urlbarView-row:is(:hover, [selected]) .urlbarView-action.urlbarView-switchToTab {
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+}
+
+.urlbarView-action-btn {
+  background-color: var(--md-bg) !important;
+  color: var(--md-text-soft) !important;
+  border: none !important;
+  outline: 1px solid var(--md-border) !important;
+  outline-offset: -1px !important;
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-ease) !important;
+}
+
+.urlbarView-action-btn:not([aria-disabled="true"]):is(:hover, [selected]) {
+  background-color: var(--md-surface) !important;
+  color: var(--md-accent) !important;
+  outline-color: var(--md-accent) !important;
+}
+
+/* Kleine Kästen in der Leiste, z. B. Suchmaschine und Berechtigungen */
+#urlbar :is(#identity-box, #identity-box > *, #trust-icon-container, #tracking-protection-icon-container, .urlbar-page-action, .urlbar-go-button, #urlbar-searchmode-switcher, .searchmode-switcher) {
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-ease) !important;
+}
+
+/* Icons in der Adressleiste bleiben im Akzent */
+#urlbar :is(#identity-box > *, #trust-icon-container, #tracking-protection-icon-container, .urlbar-page-action, .urlbar-go-button, #urlbar-searchmode-switcher, .searchmode-switcher) {
+  fill: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+#urlbar :is(#identity-box > *, #trust-icon-container, #tracking-protection-icon-container, .urlbar-page-action, .urlbar-go-button, #urlbar-searchmode-switcher, .searchmode-switcher):hover {
+  fill: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+  outline: 1px solid var(--md-accent) !important;
+  outline-offset: -1px !important;
+}
+
+/* =========================================================================
+ * 5. Menüs und Kontextmenüs · #262626 mit Rahmen #393939
+ * ========================================================================= */
+
+menupopup {
+  --panel-background-color: var(--md-border) !important;
+  --panel-background: var(--md-border) !important;
+  --panel-color: var(--md-text) !important;
+  --panel-text-color: var(--md-text) !important;
+  --panel-border-color: var(--md-bg) !important;
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0px !important;
+  --panel-border-radius: var(--md-radius) !important;
+  --panel-padding: 4px 0 !important;
+  --panel-separator-color: var(--md-bg) !important;
+}
+
+menupopup::part(content) {
+  background-color: var(--md-border) !important;
+  color: var(--md-text) !important;
+  border: 1px solid var(--md-bg) !important;
+  box-shadow: none !important;
+  border-radius: var(--md-radius) !important;
+  padding: 4px 0 !important;
+  animation: md-reveal 420ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes md-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0); }
+}
+
+menupopup menuitem,
+menupopup menu {
+  margin: 0 !important;
+  padding: 5px 12px !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+  border-left: 1px solid var(--md-surface) !important;
+  color: var(--md-text) !important;
+  background: transparent !important;
+  transition: background-color var(--md-ease), color var(--md-ease), border-color var(--md-ease) !important;
+}
+
+menupopup :is(menuitem, menu):not([disabled]):is([_moz-menuactive], :hover) {
+  background-color: var(--md-bg) !important;
+  color: var(--md-accent) !important;
+  border-left-color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+}
+
+menupopup :is(menuitem, menu)[disabled] {
+  color: var(--md-text-muted) !important;
+  opacity: .45 !important;
+}
+
+menupopup menuseparator {
+  padding: 0 !important;
+  margin: 4px 0 !important;
+}
+
+menupopup menuseparator::before {
+  border-top: 1px solid var(--md-bg) !important;
+}
+
+menupopup :is(menuitem, menu) .menu-iconic-icon,
+menupopup :is(menuitem, menu) .menu-icon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+}
+
+/* Kontextmenü-Leiste mit Zurück, Neu laden usw. */
+#context-navigation > .menuitem-iconic {
+  border-left: none !important;
+  border-radius: var(--md-radius) !important;
+}
+
+#context-navigation > .menuitem-iconic[_moz-menuactive] {
+  background: var(--md-bar) !important;
+  outline: 1px solid var(--md-accent) !important;
+  outline-offset: -1px !important;
+}
+
+/* =========================================================================
+ * 6. Panels: App-Menü, Downloads, Erweiterungen · #121212
+ * ========================================================================= */
+
+panel[type="arrow"],
+panel.panel-no-padding,
+#widget-overflow,
+#appMenu-popup,
+#downloadsPanel,
+#unified-extensions-panel,
+#identity-popup,
+#protections-popup,
+#permission-popup,
+#editBookmarkPanel,
+#notification-popup {
+  --panel-background-color: var(--md-bg) !important;
+  --panel-background: var(--md-bg) !important;
+  --panel-border-color: var(--md-menu-border) !important;
+  --panel-border-radius: var(--md-radius) !important;
+  --arrowpanel-background: var(--md-bg) !important;
+  --arrowpanel-border-color: var(--md-menu-border) !important;
+}
+
+panel::part(content) {
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+}
+
+panel {
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0px !important;
+}
+
+.panel-header {
+  color: var(--md-accent) !important;
+}
+
+.panel-header > h1 {
+  font-weight: 400 !important;
+}
+
+toolbarseparator,
+.panel-subview-footer-button,
+#appMenu-popup toolbarseparator {
+  border-color: var(--md-border) !important;
+}
+
+/* Einträge in Panels wie Menüeinträge */
+.subviewbutton,
+.PanelUI-subView .toolbarbutton-1,
+#unified-extensions-panel .unified-extensions-item-action-button {
+  border-radius: 0 !important;
+  border-left: 1px solid var(--md-surface) !important;
+  margin-inline: 0 !important;
+  padding-inline: 10px !important;
+  transition: background-color var(--md-ease), color var(--md-ease), border-color var(--md-ease) !important;
+}
+
+.subviewbutton:not([disabled]):is(:hover, [open]),
+#unified-extensions-panel .unified-extensions-item-action-button:not([disabled]):hover {
+  background-color: var(--md-bar) !important;
+  color: var(--md-accent) !important;
+  border-left-color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+}
+
+.subviewbutton:not([disabled]):hover:active {
+  color: var(--md-text-strong) !important;
+  box-shadow: var(--md-press) !important;
+}
+
+/* Hinweise im App-Menü ohne Farbfläche */
+#appMenu-popup :is(.panel-banner-item, .addon-banner-item) {
+  --panel-banner-item-color: var(--md-text) !important;
+  --panel-banner-item-icon-color: var(--md-accent) !important;
+  --panel-banner-item-background-color: var(--md-bar) !important;
+  --panel-banner-item-hover-bgcolor: var(--md-surface) !important;
+  --panel-banner-item-active-bgcolor: var(--md-surface) !important;
+  border: 1px solid var(--md-border) !important;
+  border-left: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+}
+
+#appMenu-popup :is(.panel-banner-item, .addon-banner-item):hover {
+  border-color: var(--md-accent) !important;
+}
+
+/* Trennlinien überall #262626 */
+toolbarseparator.proton-zap::before {
+  border-image: none !important;
+  border-top: 1px solid var(--md-border) !important;
+}
+
+/* Zoom-Knöpfe im App-Menü sind Schaltflächen */
+#appMenu-zoom-controls .subviewbutton {
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+}
+
+#appMenu-zoom-controls .subviewbutton:not([disabled]):hover {
+  border-color: var(--md-accent) !important;
+}
+
+/* Hauptaktion in Meldungen und Panels */
+.panel-footer button.button-primary,
+.popup-notification-primary-button,
+button.primary,
+moz-button[type~="primary"]::part(button) {
+  background-color: var(--md-hover) !important;
+  color: var(--md-accent) !important;
+  border: none !important;
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-ease) !important;
+}
+
+.panel-footer button.button-primary:not([disabled]):hover,
+.popup-notification-primary-button:not([disabled]):hover,
+button.primary:not([disabled]):hover,
+moz-button[type~="primary"]:not([disabled]):hover::part(button) {
+  background-color: var(--md-accent) !important;
+  color: var(--md-text-strong) !important;
+}
+
+/* Normale Schaltflächen in Panels */
+.panel-footer button:not(.button-primary),
+.popup-notification-secondary-button {
+  background-color: var(--md-bg) !important;
+  color: var(--md-text) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  transition: all .2s ease-out !important;
+}
+
+.panel-footer button:not(.button-primary, [disabled]):hover,
+.popup-notification-secondary-button:not([disabled]):hover {
+  background-color: var(--md-surface) !important;
+  color: var(--md-accent) !important;
+  border-color: var(--md-accent) !important;
+}
+
+.panel-footer button:not([disabled]):hover:active,
+.popup-notification-secondary-button:not([disabled]):hover:active {
+  color: var(--md-text-strong) !important;
+  box-shadow: var(--md-press) !important;
+}
+
+/* Downloads: Fortschritt in Grün, 2 px Ecken */
+#downloadsPanel .downloadProgress {
+  border-radius: 2px !important;
+}
+
+#downloadsPanel .downloadProgress::-moz-progress-bar {
+  background-color: var(--md-progress) !important;
+  border-radius: 2px !important;
+}
+
+/* =========================================================================
+ * 7. Seitenleiste und vertikale Tabs
+ * ========================================================================= */
+
+#sidebar-main,
+#sidebar-box,
+#sidebar-header,
+sidebar-main {
+  background-color: var(--md-bg) !important;
+  color: var(--md-text) !important;
+}
+
+#sidebar-main {
+  border-inline-end: 1px solid var(--md-border) !important;
+}
+
+#sidebar-box {
+  border-inline-end: 1px solid var(--md-border) !important;
+}
+
+#sidebar-splitter {
+  border-color: var(--md-border) !important;
+  background-color: var(--md-border) !important;
+  width: 1px !important;
+}
+
+/* Vertikale Tabs wie Navigationspunkte: Aktiv rückt ein */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+  padding-block: 2px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+  margin-inline: 0 !important;
+  transition: background-color var(--md-ease), border-color var(--md-ease), margin var(--md-ease) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background[selected] {
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+  margin-inline: 2px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab .tab-background[selected] {
+  margin-inline: 6px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-content {
+  transition: padding var(--md-ease) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab[selected] .tab-content {
+  padding-inline: calc(var(--tab-padding-inline, 8px) + 6px) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"][expanded] .tabbrowser-tab:not([selected]):hover .tab-content {
+  padding-inline: calc(var(--tab-padding-inline, 8px) + 2px) !important;
+}
+
+/* Knöpfe der Seitenleiste */
+#sidebar-main moz-button::part(button),
+#sidebar-main .tools-and-extensions moz-button::part(button) {
+  border: 1px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+  transition: var(--md-ease) !important;
+}
+
+#sidebar-main moz-button:hover::part(button) {
+  background-color: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+#sidebar-main moz-button[type~="icon"][checked]::part(button),
+#sidebar-main moz-button.expanded-button[checked]::part(button) {
+  background-color: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+}
+
+/* =========================================================================
+ * 8. Suchleiste in der Seite, Tooltips, Meldungsleisten
+ * ========================================================================= */
+
+findbar {
+  background: var(--md-bg) !important;
+  color: var(--md-text) !important;
+  border-top: 1px solid var(--md-border) !important;
+}
+
+findbar .findbar-textbox {
+  background-color: var(--md-border) !important;
+  color: var(--md-text-input) !important;
+  border: none !important;
+  border-left: 1px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+  outline: none !important;
+  font-weight: 300 !important;
+  transition: var(--md-ease) !important;
+}
+
+findbar .findbar-textbox:hover {
+  background-color: var(--md-hover) !important;
+}
+
+findbar .findbar-textbox:focus {
+  background-color: var(--md-bar) !important;
+  border-left-color: var(--md-accent) !important;
+}
+
+findbar .findbar-textbox[status="notfound"] {
+  border-left-color: var(--md-red) !important;
+}
+
+findbar :is(toolbarbutton, checkbox) {
+  transition: var(--md-ease) !important;
+}
+
+findbar :is(toolbarbutton, checkbox):not([disabled]):hover {
+  color: var(--md-accent) !important;
+  fill: var(--md-accent) !important;
+}
+
+tooltip {
+  appearance: none !important;
+  background-color: var(--md-border) !important;
+  color: var(--md-text) !important;
+  border: 1px solid var(--md-menu-border) !important;
+  border-radius: var(--md-radius) !important;
+}
+
+/* Meldungsleisten wie Meldungen: oben eine Akzentlinie */
+notification-message,
+.notificationbox-stack notification-message {
+  --message-bar-background-color: var(--md-bg) !important;
+  --message-bar-text-color: var(--md-text) !important;
+  --message-bar-border-color: transparent !important;
+  border-radius: var(--md-radius) 0 0 0 !important;
+  border-top: 1px solid var(--md-accent) !important;
+}
+
+/* Fokusrahmen in der Akzentfarbe */
+:root {
+  --focus-outline: 1px solid var(--md-accent) !important;
+}
