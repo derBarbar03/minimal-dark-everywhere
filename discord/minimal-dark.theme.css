@@ -1119,8 +1119,11 @@ body,
 /* Knöpfe im Sprachkanal-Feld wie Kamera, Bildschirm, Aktivitäten und
  * Soundboard: Kasten mit grauem Icon, bei Hover Rahmen und Icon im Akzent.
  * Discord zeichnet sie als Hauptaktion, daher gelten hier eigene Werte für
- * die Variablen der Hauptaktion. */
-:is(.container_9U6LUN, .actionButtons_9U6LUN) {
+ * die Variablen der Hauptaktion. Sie stehen direkt an den Knöpfen, weil die
+ * Werte am Rahmen des Felds nicht bei ihnen ankamen. */
+:is(.container_9U6LUN, .actionButtons_9U6LUN, .panels_pog62O),
+.panels_pog62O :is(button, [role="button"]),
+.panels_pog62O :is(button, [role="button"]) * {
   --control-primary-background-default: var(--md-bg) !important;
   --control-primary-background-hover: var(--md-surface) !important;
   --control-primary-background-active: var(--md-bar) !important;
