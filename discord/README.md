@@ -8,9 +8,9 @@ Discord im Stil von Minimal Dark, dem Steam-Theme von SaiyajinK: fast schwarze F
 |---|---|
 | Titelleiste | `#191919`, 40 px hoch. Zurück, Vor, Posteingang und Fensterknöpfe als 32-px-Kästen mit 3 px Abstand wie in Steam, Schließen bei Hover rot und bis in die Fensterecke klickbar |
 | Spalten | Alles `#121212`, getrennt durch Linien `#262626` statt abgerundeter Panels |
-| Serverliste | Icons als Kästen mit 5 px Ecken, Hover und Auswahl mit Akzentrahmen, Leiste links im Akzent |
-| Kanäle, DMs, Mitglieder | Zeilen wie die Spieleliste: grau, ungelesen hell, Hover mit Ausblend-Verlauf, Auswahl im Akzent. Kategorien wie die Gruppenköpfe der Bibliothek |
-| Kopfzeile | Icons rechts als 32-px-Kästen, Suchfeld grau mit Lupe im Akzent |
+| Serverliste | Icons als Kästen mit 5 px Ecken, Auswahl nur über die Leiste links im Akzent. Stream- und Sprach-Badge in Läuft-Grün `#06e39d` |
+| Kanäle, DMs, Mitglieder | Zeilen wie die Spieleliste: grau, ungelesen hell, Hover mit Ausblend-Verlauf und Text im Akzent, Auswahl im Akzent. Kategorien wie die Gruppenköpfe der Bibliothek |
+| Kopfzeile | 48 px wie der Servername links, beide Linien auf einer Höhe. Icons rechts als 32-px-Kästen, Suchfeld grau mit Lupe im Akzent |
 | Chat | Eingabe `#262626` mit vollem Akzentrahmen bei Hover und Fokus, Erwähnungen mit Kante im Akzent, Einbettungen als Karten, Reaktionen als Kästen |
 | Menüs, Tooltips | Wie das Steam-Menü: Fläche `#262626`, Rahmen `#121212`, Einträge mit Kante links, Hover im Akzent, kein Schatten |
 | Schaltflächen | Hauptaktion `#2e2e2f` mit Text im Akzent, bei Hover gefüllt. Sonst Kasten mit Akzentrahmen bei Hover |
