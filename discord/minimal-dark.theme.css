@@ -965,15 +965,14 @@ body,
 }
 .channelTextArea_z_gUBg .attachButton_2x8-Qn:active,
 .channelTextArea_z_gUBg .buttons_2x8-Qn > :not(.hiddenAppLauncherAnchor_2x8-Qn):not(:empty):active { box-shadow: var(--md-press) !important; }
-/* Innere Hüllen füllen den Kasten, ohne eigene Fläche oder Abstände */
-.channelTextArea_z_gUBg .attachButton_2x8-Qn *,
-.channelTextArea_z_gUBg .buttons_2x8-Qn > * * {
+/* Innere Hüllen füllen den Kasten, ohne eigene Fläche oder Abstände. Das
+ * Emoji ist ein Sprite mit eigener Fläche und bleibt deshalb unberührt. */
+.channelTextArea_z_gUBg :is(.attachButton_2x8-Qn, .buttons_2x8-Qn > *) svg { color: inherit !important; }
+.channelTextArea_z_gUBg .attachButton_2x8-Qn > *,
+.channelTextArea_z_gUBg .buttons_2x8-Qn > * :is(button, .button_2x8-Qn, .attachButtonInner_7TM4SO) {
   margin: 0 !important;
   background-color: transparent !important;
   color: inherit !important;
-}
-.channelTextArea_z_gUBg .attachButton_2x8-Qn > *,
-.channelTextArea_z_gUBg .buttons_2x8-Qn > * :is(button, .button_2x8-Qn, .attachButtonInner_7TM4SO) {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -985,6 +984,37 @@ body,
   border: none !important;
   box-shadow: none !important;
 }
+
+/* Leisten über und unter dem Chat wie "Neue Nachrichten" und "Zur Gegenwart
+ * springen": grau statt Akzentfläche, Schrift und Icons im Akzent. Bei Hover
+ * wie ein Eingabefeld: Fläche #2e2e2f, Rahmen im Akzent. */
+:is(.newMessagesBar_j9Vvzj, .jumpToPresentBar_j9Vvzj) {
+  background: var(--md-border) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--md-radius) !important;
+  box-shadow: none !important;
+  color: var(--md-accent) !important;
+  transition: var(--md-transition) !important;
+  --control-secondary-background-default: transparent !important;
+  --control-secondary-background-hover: transparent !important;
+  --control-secondary-background-active: transparent !important;
+  --control-secondary-border-default: transparent !important;
+  --control-secondary-border-hover: transparent !important;
+  --control-secondary-text-default: var(--md-accent) !important;
+  --control-secondary-text-hover: var(--md-accent) !important;
+  --control-secondary-icon-default: var(--md-accent) !important;
+  --control-secondary-icon-hover: var(--md-accent) !important;
+}
+:is(.newMessagesBar_j9Vvzj, .jumpToPresentBar_j9Vvzj):hover {
+  background: var(--md-hover) !important;
+  border-color: var(--md-accent) !important;
+}
+:is(.newMessagesBar_j9Vvzj, .jumpToPresentBar_j9Vvzj) :is(.barButtonBase_j9Vvzj, button, [role="button"]) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+:is(.newMessagesBar_j9Vvzj, .jumpToPresentBar_j9Vvzj) * { color: var(--md-accent) !important; }
 
 /* Einbettungen als Karte */
 .embedFull_XyW1ZT {
