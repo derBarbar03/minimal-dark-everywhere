@@ -934,6 +934,31 @@ body,
 .button_Y-8oZW.redGlow_Y-8oZW { color: var(--md-red) !important; }
 .button_Y-8oZW.redGlow_Y-8oZW:hover { border-color: var(--md-red) !important; color: var(--md-red) !important; }
 .accountPopoutButton_g6VwXp { border-radius: var(--md-radius) !important; transition: var(--md-transition) !important; }
+/* Knöpfe im Sprachkanal-Feld wie Kamera, Bildschirm, Aktivitäten und
+ * Soundboard: Kasten mit grauem Icon, bei Hover Rahmen und Icon im Akzent */
+.actionButtons_9U6LUN .button_9U6LUN {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-icon) !important;
+  box-shadow: none !important;
+  transition: var(--md-transition) !important;
+}
+.actionButtons_9U6LUN .button_9U6LUN :is(.buttonIcon_9U6LUN, svg) { color: inherit !important; }
+.actionButtons_9U6LUN .button_9U6LUN svg [fill]:not([fill="none"]) { fill: currentColor !important; }
+.actionButtons_9U6LUN .button_9U6LUN:hover:not(.disabled_9U6LUN) {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.actionButtons_9U6LUN .button_9U6LUN:active:not(.disabled_9U6LUN) { box-shadow: var(--md-press) !important; }
+.actionButtons_9U6LUN .button_9U6LUN:is(.buttonActive_9U6LUN, .greyButtonActive_9U6LUN) {
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.actionButtons_9U6LUN .button_9U6LUN.disabled_9U6LUN { color: var(--md-icon-disabled) !important; }
+
 /* Mikrofon und Kopfhörer mit Pfeil fürs Menü: ein Kasten ohne Lücke, beide
  * teilen sich die Linie in der Mitte */
 .audioButtonParent_gKpIZP { gap: 0 !important; }
