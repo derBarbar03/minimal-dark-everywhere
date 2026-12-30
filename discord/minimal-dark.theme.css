@@ -616,6 +616,9 @@ body,
 /* Icons als Kästen mit 5 px Ecken wie die Spiele in Steam. Auswahl und Hover
  * zeigt nur die Leiste links im Akzent, kein Rahmen um das Icon. */
 
+/* 4 px Luft unter der Titelleiste, damit das oberste Icon mittig neben der
+ * 48 px hohen Kopfzeile der Kanalliste steht */
+.guilds_pog62O .scroller_5dqHTG { padding-top: 4px !important; }
 .guilds_pog62O .wrapper_hqZPsU foreignObject { mask: none !important; }
 .guilds_pog62O .wrapper_hqZPsU foreignObject > * {
   border-radius: var(--md-radius) !important;
@@ -797,11 +800,24 @@ body,
   transition: var(--md-transition) !important;
 }
 .searchBar_B1ffsk:hover { background: var(--md-hover) !important; border-color: var(--md-accent) !important; }
-.searchBar_B1ffsk:focus-within { background: var(--md-bar) !important; border-color: var(--md-accent) !important; }
+/* Angeklickt: Discord legt beim Tippen eine schwebende Suche über die Leiste
+ * oder hält den Fokus in einem Menü außerhalb. Deshalb mehrere Wege zum
+ * Akzentrahmen. */
+.searchBar_B1ffsk:focus-within,
+.search_B1ffsk:focus-within .searchBar_B1ffsk,
+.search_B1ffsk:has([aria-expanded="true"]) .searchBar_B1ffsk,
+.searchFloating_B1ffsk .searchBar_B1ffsk,
+.searchBar_B1ffsk.searchFloating_B1ffsk,
+.searchFloating_B1ffsk:not(:has(.searchBar_B1ffsk)) {
+  background: var(--md-bar) !important;
+  border: 1px solid var(--md-accent) !important;
+  border-radius: var(--md-radius) !important;
+}
 .searchBar_B1ffsk [contenteditable],
 .searchBar_B1ffsk input { color: var(--md-text-input) !important; font-weight: 300 !important; }
 .searchIcon_B1ffsk,
-.searchBar_B1ffsk svg { flex: none !important; color: var(--md-accent) !important; }
+:is(.searchBar_B1ffsk, .searchFloating_B1ffsk) :is(svg, [class*="icon"]) { flex: none !important; color: var(--md-accent) !important; }
+:is(.searchBar_B1ffsk, .searchFloating_B1ffsk) svg [fill]:not([fill="none"]) { fill: currentColor !important; }
 
 /* Reiter auf der Freundesseite wie die Reiter der Kopfleiste */
 .tabBar_zrUwGA { gap: var(--md-gap) !important; }
