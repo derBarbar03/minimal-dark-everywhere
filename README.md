@@ -16,3 +16,15 @@ Die Akzentfarbe ist in beiden Mods `#CA5010` und lässt sich in den Einstellunge
 Styler nimmt die Windows-Akzentfarbe.
 
 Der Mod für die Fensterknöpfe ist ein Fork von *Caption Buttons Customizer* von grn15RenS, MIT-Lizenz.
+
+## Firefox
+
+Im Ordner `firefox/`, Anleitung in [firefox/README.md](firefox/README.md):
+
+| Datei | Was sie macht | Wie einspielen |
+|---|---|---|
+| `chrome/userChrome.css`, `chrome/userContent.css`, `chrome/md-farben.css` | Tabs, Leisten, Fensterknöpfe, Adressleiste, Menüs und interne Seiten wie Einstellungen und Neuer Tab | Ordner `chrome` und `user.js` in den Profilordner aus `about:support` kopieren, Firefox neu starten |
+| `xpi/` | 16 Themes für about:addons, 8 Akzentfarben, je normal und OLED, nur Farben | Nicht signiert: vorübergehend über `about:debugging` oder nach Signierung auf addons.mozilla.org |
+| `themes/build.py` | Baut die Themes neu, auch mit eigener Farbe | `python themes/build.py --farbe "#ff6a00" --name Eigen` |
+
+Die Akzentfarbe steht in `chrome/md-farben.css`, Standard `#CA5010`.

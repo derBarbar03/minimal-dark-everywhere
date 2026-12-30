@@ -1,0 +1,544 @@
+/* Minimal Dark für Firefox · interne Seiten
+ *
+ * Gilt für about:-Seiten wie Neuer Tab, Einstellungen und Add-ons.
+ * Webseiten bleiben unverändert.
+ * Farben und Ecken stehen in md-farben.css.
+ */
+
+@import url("md-farben.css");
+
+/* =========================================================================
+ * 1. Alle about:-Seiten außer about:blank und der Leseansicht
+ * ========================================================================= */
+
+@-moz-document regexp("^about:(?!blank|srcdoc|reader).*") {
+  :root {
+    accent-color: var(--md-accent) !important;
+    scrollbar-color: var(--md-border) transparent !important;
+    color-scheme: dark !important;
+
+    /* Design-Tokens von Firefox */
+    --color-accent-primary: var(--md-accent) !important;
+    --color-accent-primary-hover: var(--md-accent) !important;
+    --color-accent-primary-active: var(--md-accent) !important;
+    --color-accent-primary-selected: var(--md-accent) !important;
+    --focus-outline-color: var(--md-accent) !important;
+    --focus-outline: 1px solid var(--md-accent) !important;
+    --link-color: var(--md-accent) !important;
+    --link-color-hover: var(--md-accent) !important;
+    --link-color-active: var(--md-accent) !important;
+    --link-color-visited: var(--md-accent) !important;
+
+    --background-color-canvas: var(--md-bg) !important;
+    --background-color-box: var(--md-card) !important;
+    --background-color-list-item-hover: var(--md-surface) !important;
+    --text-color: var(--md-text) !important;
+    --text-color-deemphasized: var(--md-text-muted) !important;
+    --text-color-list-item-hover: var(--md-text-strong) !important;
+    --icon-color: var(--md-text-soft) !important;
+
+    --border-color: var(--md-border) !important;
+    --border-color-card: var(--md-border) !important;
+    --border-color-deemphasized: var(--md-border) !important;
+    --border-color-interactive: var(--md-border) !important;
+    --border-color-interactive-hover: var(--md-accent) !important;
+    --border-color-interactive-active: var(--md-accent) !important;
+    --border-color-selected: var(--md-accent) !important;
+    --border-radius-small: var(--md-radius) !important;
+    --border-radius-medium: var(--md-radius) !important;
+    --border-radius-large: var(--md-radius) !important;
+    --border-radius-xlarge: var(--md-radius) !important;
+
+    --card-background-color: var(--md-card) !important;
+    --card-border-color: var(--md-border) !important;
+    --card-border: 1px solid var(--md-border) !important;
+    --card-box-shadow: none !important;
+    --card-box-shadow-hover: none !important;
+    --box-shadow-level-1: none !important;
+    --box-shadow-level-2: none !important;
+    --box-shadow-level-3: none !important;
+
+    --input-background-color: var(--md-border) !important;
+    --input-border-color: transparent !important;
+    --input-text-color: var(--md-text-input) !important;
+    --input-border-radius: var(--md-radius) !important;
+    --input-search-border-radius: var(--md-radius) !important;
+
+    --table-background-color: var(--md-bg) !important;
+    --table-border-color: var(--md-border) !important;
+    --table-header-background-color: var(--md-bar) !important;
+    --table-header-text-color: var(--md-text-strong) !important;
+    --table-row-background-color: var(--md-bg) !important;
+    --table-row-background-color-alternate: var(--md-bg) !important;
+
+    /* Schaltfläche */
+    --button-border-radius: var(--md-radius) !important;
+    --button-background-color: var(--md-bg) !important;
+    --button-background-color-hover: var(--md-surface) !important;
+    --button-background-color-active: var(--md-surface) !important;
+    --button-background-color-selected: var(--md-bar) !important;
+    --button-text-color: var(--md-text) !important;
+    --button-text-color-hover: var(--md-accent) !important;
+    --button-text-color-active: var(--md-text-strong) !important;
+    --button-text-color-selected: var(--md-accent) !important;
+    --button-border-color: var(--md-border) !important;
+    --button-border-color-hover: var(--md-accent) !important;
+    --button-border-color-active: var(--md-accent) !important;
+    --button-border-color-selected: var(--md-accent) !important;
+
+    /* Hauptaktion: Akzent als Text, bei Hover als Fläche */
+    --button-background-color-primary: var(--md-hover) !important;
+    --button-background-color-primary-hover: var(--md-accent) !important;
+    --button-background-color-primary-active: var(--md-accent) !important;
+    --button-background-color-primary-selected: var(--md-accent) !important;
+    --button-text-color-primary: var(--md-accent) !important;
+    --button-text-color-primary-hover: var(--md-text-strong) !important;
+    --button-text-color-primary-active: var(--md-text-strong) !important;
+    --button-text-color-primary-selected: var(--md-text-strong) !important;
+    --button-border-color-primary: transparent !important;
+    --button-border-color-primary-hover: transparent !important;
+    --button-border-color-primary-active: transparent !important;
+
+    /* Stoppen und Löschen in Rot */
+    --button-background-color-destructive: var(--md-hover) !important;
+    --button-background-color-destructive-hover: var(--md-red) !important;
+    --button-background-color-destructive-active: var(--md-red) !important;
+    --button-text-color-destructive: var(--md-red) !important;
+    --button-text-color-destructive-hover: var(--md-text-strong) !important;
+    --button-text-color-destructive-active: var(--md-text-strong) !important;
+    --button-border-color-destructive: transparent !important;
+
+    /* Schaltflächen ohne Rahmen, z. B. Icons */
+    --button-background-color-ghost-hover: var(--md-surface) !important;
+    --button-background-color-ghost-active: var(--md-surface) !important;
+    --button-text-color-ghost-hover: var(--md-accent) !important;
+    --button-border-color-ghost-hover: var(--md-accent) !important;
+
+    /* Schalter */
+    --toggle-background-color: var(--md-border) !important;
+    --toggle-background-color-hover: var(--md-hover) !important;
+    --toggle-background-color-pressed: var(--md-accent) !important;
+    --toggle-background-color-pressed-hover: var(--md-accent) !important;
+    --toggle-border-color: var(--md-border) !important;
+    --toggle-border-color-hover: var(--md-accent) !important;
+    --toggle-dot-background-color: var(--md-text-soft) !important;
+    --toggle-dot-background-color-on-pressed: var(--md-text-strong) !important;
+
+    /* Ältere Variablen der in-content-Seiten */
+    --in-content-page-background: var(--md-bg) !important;
+    --in-content-page-color: var(--md-text) !important;
+    --in-content-box-background: var(--md-card) !important;
+    --in-content-box-border-color: var(--md-border) !important;
+    --in-content-border-color: var(--md-border) !important;
+    --in-content-item-hover: var(--md-surface) !important;
+    --in-content-item-selected: var(--md-bar) !important;
+    --in-content-item-selected-text: var(--md-accent) !important;
+
+  }
+
+  /* Seitennavigation wie Navigationspunkte. Die Werte müssen an den
+     Komponenten selbst stehen, weil sie sie sonst überschreiben. */
+  moz-page-nav,
+  moz-page-nav-button {
+    --page-nav-button-border-color: 1px solid var(--md-border) !important;
+    --page-nav-button-border-color-hover: var(--md-accent) !important;
+    --page-nav-button-border-color-active: var(--md-accent) !important;
+    --page-nav-button-border-radius: var(--md-radius) !important;
+    --page-nav-button-border-radius-focused: var(--md-radius) !important;
+    --page-nav-button-background-color: transparent !important;
+    --page-nav-button-background-color-hover: var(--md-bg) !important;
+    --page-nav-button-background-color-active: var(--md-bg) !important;
+    --page-nav-button-background-color-selected: var(--md-bar) !important;
+    --page-nav-button-text-color: var(--md-text-soft) !important;
+    --page-nav-button-text-color-hover: var(--md-accent) !important;
+    --page-nav-button-text-color-active: var(--md-text-strong) !important;
+    --page-nav-button-text-color-selected: var(--md-accent) !important;
+    --page-nav-button-indicator-background-color: var(--md-accent) !important;
+    --page-nav-button-indicator-width: 2px !important;
+    --page-nav-button-padding: 10px 8px !important;
+    --page-nav-border-color: var(--md-border) !important;
+  }
+
+  html,
+  body {
+    background-color: var(--md-bg) !important;
+    color: var(--md-text) !important;
+    font-family: var(--md-font) !important;
+  }
+
+  ::selection {
+    background-color: var(--md-accent-select) !important;
+    color: var(--md-text-strong) !important;
+  }
+
+  /* Überschriften im Akzent */
+  h1,
+  .main-heading,
+  .header-name,
+  .page-header h1 {
+    color: var(--md-accent) !important;
+    font-weight: 400 !important;
+  }
+
+  h2 {
+    font-weight: 400 !important;
+  }
+
+  /* Links */
+  a:not([class]),
+  .text-link,
+  a.text-link {
+    color: var(--md-accent) !important;
+    text-decoration: none !important;
+  }
+
+  a:not([class]):hover,
+  .text-link:hover {
+    text-decoration: underline !important;
+  }
+
+  /* Eingabefelder: #262626 ohne Rahmen, Akzentkante links bei Fokus */
+  input:is([type="text"], [type="search"], [type="url"], [type="email"], [type="number"], [type="password"], :not([type])),
+  textarea,
+  moz-input-text::part(input),
+  moz-input-search::part(input) {
+    background-color: var(--md-border) !important;
+    color: var(--md-text-input) !important;
+    border: none !important;
+    border-left: 1px solid transparent !important;
+    border-radius: var(--md-radius) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-weight: 300 !important;
+    transition: var(--md-ease) !important;
+  }
+
+  input:is([type="text"], [type="search"], [type="url"], [type="email"], [type="number"], [type="password"], :not([type])):hover,
+  textarea:hover {
+    background-color: var(--md-hover) !important;
+  }
+
+  input:is([type="text"], [type="search"], [type="url"], [type="email"], [type="number"], [type="password"], :not([type])):focus,
+  textarea:focus {
+    background-color: var(--md-bar) !important;
+    border-left-color: var(--md-accent) !important;
+  }
+
+  input[type="search"] {
+    border-left-width: 2px !important;
+  }
+
+  input[type="search"]:hover {
+    border-left-color: var(--md-accent) !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--md-text-muted) !important;
+    opacity: 1 !important;
+  }
+
+  /* Dropdowns */
+  select,
+  menulist {
+    background-color: var(--md-border) !important;
+    color: var(--md-text-input) !important;
+    border: none !important;
+    border-radius: var(--md-radius) !important;
+    transition: var(--md-ease) !important;
+  }
+
+  select:hover,
+  menulist:hover {
+    background-color: var(--md-bar) !important;
+    color: var(--md-accent) !important;
+  }
+
+  /* Karten */
+  moz-card,
+  .card,
+  addon-card .addon.card {
+    background-color: var(--md-card) !important;
+    border: 1px solid var(--md-border) !important;
+    border-radius: var(--md-radius) !important;
+    box-shadow: none !important;
+    transition: var(--md-ease) !important;
+  }
+
+  addon-card .addon.card:hover,
+  .card.card-hover:hover {
+    background-color: var(--md-card-hover) !important;
+    border-color: var(--md-accent) !important;
+  }
+
+  addon-card .addon.card:hover .addon-name,
+  addon-card .addon.card:hover .addon-name-link {
+    color: var(--md-accent) !important;
+  }
+
+  /* Meldungen: oben eine Akzentlinie */
+  moz-message-bar,
+  message-bar {
+    --message-bar-background-color: var(--md-bg) !important;
+    --message-bar-text-color: var(--md-text) !important;
+    --message-bar-border-color: transparent !important;
+    border-top: 1px solid var(--md-accent) !important;
+    border-radius: var(--md-radius) 0 0 0 !important;
+  }
+
+  /* Tabellen, z. B. about:support und about:config */
+  table {
+    border-color: var(--md-border) !important;
+  }
+
+  th {
+    background-color: var(--md-bar) !important;
+    color: var(--md-text-strong) !important;
+    font-weight: 400 !important;
+  }
+
+  td,
+  th {
+    border-color: var(--md-border) !important;
+  }
+
+  tbody tr:hover {
+    background: var(--md-fade) !important;
+    color: var(--md-text-strong) !important;
+  }
+
+  /* Fortschritt */
+  progress {
+    appearance: none !important;
+    background-color: var(--md-border) !important;
+    border: none !important;
+    border-radius: 2px !important;
+    height: 4px !important;
+  }
+
+  progress::-moz-progress-bar {
+    background-color: var(--md-progress) !important;
+    border-radius: 2px !important;
+  }
+}
+
+/* =========================================================================
+ * 2. Neuer Tab und Startseite
+ * ========================================================================= */
+
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  :root,
+  body {
+    --newtab-background-color: var(--md-bg) !important;
+    --newtab-background-color-secondary: var(--md-card) !important;
+    --newtab-background-card: var(--md-card) !important;
+    --newtab-text-primary-color: var(--md-text) !important;
+    --newtab-text-secondary-color: var(--md-text-muted) !important;
+    --newtab-text-secondary-text: var(--md-text-muted) !important;
+    --newtab-contextual-text-primary-color: var(--md-text) !important;
+    --newtab-contextual-text-secondary-color: var(--md-text-muted) !important;
+    --newtab-wordmark-color: var(--md-text) !important;
+    --newtab-border-color: var(--md-border) !important;
+    --newtab-element-hover-color: var(--md-surface) !important;
+    --newtab-element-active-color: var(--md-surface) !important;
+    --newtab-element-secondary-color: var(--md-bg) !important;
+    --newtab-element-secondary-hover-color: var(--md-surface) !important;
+    --newtab-element-secondary-active-color: var(--md-surface) !important;
+    --newtab-primary-action-background: var(--md-accent) !important;
+    --newtab-primary-element-text-color: var(--md-text-strong) !important;
+    --newtab-button-static-background: var(--md-bg) !important;
+    --newtab-button-static-hover-background: var(--md-surface) !important;
+    --newtab-button-static-focus-background: var(--md-surface) !important;
+    --newtab-button-static-active-background: var(--md-surface) !important;
+    --newtab-weather-background-color: var(--md-card) !important;
+    --newtab-layout-panel-background: var(--md-bg) !important;
+    --newtab-card-placeholder-background-color: var(--md-card) !important;
+    --newtab-overlay-color: rgba(0, 0, 0, .6) !important;
+  }
+
+  body,
+  .outer-wrapper {
+    background-color: var(--md-bg) !important;
+  }
+
+  /* Suchfeld */
+  content-search-handoff-ui {
+    --content-search-handoff-ui-background-color: var(--md-border) !important;
+    --content-search-handoff-ui-color: var(--md-text-input) !important;
+    --content-search-handoff-ui-fill: var(--md-text-muted) !important;
+    --content-search-handoff-ui-caret-color: var(--md-accent) !important;
+    --content-search-handoff-ui-border-width: 1px !important;
+    --content-search-handoff-ui-border-radius: var(--md-radius) !important;
+    --content-search-handoff-ui-unfocused-border-color: transparent !important;
+    --content-search-handoff-ui-fakefocus-border-color: var(--md-accent) !important;
+    --content-search-handoff-ui-fakefocus-box-shadow-inner: transparent !important;
+    --content-search-handoff-ui-fakefocus-box-shadow-outer: transparent !important;
+    --box-shadow-level-3: none !important;
+  }
+
+  /* Verknüpfungen als Kacheln */
+  .top-site-outer .tile {
+    background-color: var(--md-card) !important;
+    border: 1px solid var(--md-border) !important;
+    border-radius: var(--md-radius) !important;
+    box-shadow: none !important;
+    transition: background-color var(--md-ease), border-color var(--md-ease) !important;
+  }
+
+  .top-site-outer:is(:hover, :focus-within) .tile {
+    background-color: var(--md-card-hover) !important;
+    border-color: var(--md-accent) !important;
+  }
+
+  .top-site-outer .title {
+    color: var(--md-text) !important;
+    transition: color var(--md-ease) !important;
+  }
+
+  .top-site-outer:is(:hover, :focus-within) .title {
+    color: var(--md-accent) !important;
+  }
+
+  .top-site-outer .tile .icon-wrapper,
+  .top-site-outer .tile .top-site-icon {
+    border-radius: var(--md-radius) !important;
+  }
+
+  /* Knopf Anpassen unten rechts */
+  .personalize-button {
+    background-color: var(--md-bg) !important;
+    border: 1px solid var(--md-border) !important;
+    border-radius: var(--md-radius) !important;
+    box-shadow: none !important;
+    fill: var(--md-text-soft) !important;
+    transition: var(--md-ease) !important;
+  }
+
+  .personalize-button:hover {
+    background-color: var(--md-surface) !important;
+    border-color: var(--md-accent) !important;
+    fill: var(--md-accent) !important;
+  }
+
+  .personalize-button:hover:active {
+    box-shadow: var(--md-press) !important;
+    fill: var(--md-text-strong) !important;
+  }
+
+  /* Seitenleiste zum Anpassen */
+  .customize-menu {
+    background-color: var(--md-bg) !important;
+    border-inline-start: 1px solid var(--md-border) !important;
+    box-shadow: var(--md-popup-shadow) !important;
+  }
+
+  /* Karten mit Artikeln */
+  .ds-card,
+  .ds-card-grid .ds-card {
+    background-color: var(--md-card) !important;
+    border: 1px solid var(--md-border) !important;
+    border-radius: var(--md-radius) !important;
+    box-shadow: none !important;
+    transition: var(--md-ease) !important;
+  }
+
+  .ds-card:hover {
+    background-color: var(--md-card-hover) !important;
+    border-color: var(--md-accent) !important;
+  }
+
+  .ds-card:hover .title {
+    color: var(--md-accent) !important;
+  }
+}
+
+/* =========================================================================
+ * 3. Einstellungen
+ * ========================================================================= */
+
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  #categories {
+    border-inline-end: 1px solid var(--md-border) !important;
+  }
+
+  moz-page-nav-button {
+    margin-block: 2px !important;
+  }
+
+  .search-container,
+  #searchInput {
+    border-radius: var(--md-radius) !important;
+  }
+
+  groupbox,
+  setting-group,
+  moz-fieldset {
+    border-color: var(--md-border) !important;
+  }
+
+  .subcategory > h1,
+  groupbox > label > h2,
+  groupbox h2,
+  moz-fieldset::part(label) {
+    color: var(--md-accent) !important;
+    font-weight: 400 !important;
+  }
+}
+
+/* =========================================================================
+ * 4. Add-ons und Themes
+ * ========================================================================= */
+
+@-moz-document url-prefix("about:addons") {
+  categories-box {
+    border-inline-end: 1px solid var(--md-border) !important;
+  }
+
+  categories-box .category {
+    color: var(--md-text-soft) !important;
+    background: transparent !important;
+    border: 1px solid var(--md-border) !important;
+    border-radius: var(--md-radius) !important;
+    margin-block: 2px !important;
+    transition: var(--md-ease) !important;
+  }
+
+  categories-box .category:not([selected]):hover {
+    background-color: var(--md-bg) !important;
+    color: var(--md-accent) !important;
+    border-color: var(--md-accent) !important;
+    margin-inline: 2px !important;
+  }
+
+  categories-box .category[selected] {
+    background-color: var(--md-bar) !important;
+    color: var(--md-accent) !important;
+    border-color: var(--md-accent) !important;
+    margin-inline: 6px !important;
+  }
+
+  categories-box .category:hover:active {
+    color: var(--md-text-strong) !important;
+  }
+
+  .addon-name,
+  .addon-name-link {
+    color: var(--md-text-strong) !important;
+  }
+
+  .addon-description,
+  .addon-card-message {
+    color: var(--md-text) !important;
+  }
+}
+
+/* =========================================================================
+ * 5. Optional: Scrollbalken auf allen Webseiten dunkel und dünn.
+ *    Zum Einschalten die Kommentarzeichen entfernen.
+ * ========================================================================= */
+
+/*
+:root {
+  scrollbar-color: var(--md-border) transparent !important;
+}
+*/
