@@ -16,7 +16,7 @@
  *   3. Rahmen der App: Titelleiste, Fensterknöpfe, Spalten
  *   4. Serverliste
  *   5. Kanal- und DM-Liste
- *   6. Kopfzeile des Kanals
+ *   6. Kopfzeile, Reiter und Tabs
  *   7. Chat: Nachrichten, Eingabe, Einbettungen
  *   8. Mitgliederliste und Benutzerfeld
  *   9. Menüs, Tooltips, Popouts, Dialoge
@@ -580,6 +580,7 @@ body,
   transition: var(--md-transition) !important;
 }
 .childWrapper_JJ-hgR {
+  border-radius: var(--md-radius) !important;
   background: var(--md-bg) !important;
   color: var(--md-icon) !important;
   box-shadow: inset 0 0 0 1px var(--md-border) !important;
@@ -676,7 +677,7 @@ body,
 .mainContent_yOdhm_:hover .icon_yOdhm_ { color: var(--md-accent) !important; }
 
 
-/* 6. Kopfzeile des Kanals ================================================== */
+/* 6. Kopfzeile, Reiter und Tabs ============================================ */
 /* Icons rechts als 32-px-Kästen mit 3 px Abstand, wie die Werkzeugknöpfe in
  * Steam. Suchfeld wie ein Eingabefeld, Lupe im Akzent. */
 
@@ -774,6 +775,65 @@ body,
 .tabBar_zrUwGA .addFriend_zrUwGA:hover { background: var(--md-accent) !important; color: #fff !important; }
 
 
+/* Offene Tabs: Kästen wie die Reiter in Steam, X nur bei Hover. Der aktive Tab
+ * hat Rahmen und Text im Akzent, dazu eine Linie im Akzent mit fester Länge:
+ * mittig, 12 px Abstand zu den Seiten, 2 px über der unteren Rahmenlinie. */
+.tab_ve0N80 {
+  position: relative !important;
+  box-sizing: border-box !important;
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-text-muted) !important;
+  transition: var(--md-transition) !important;
+}
+.tab_ve0N80 .tabButton_ve0N80 {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+.tab_ve0N80 :is(.channelName_ve0N80, .iconWrapper_ve0N80) { color: inherit !important; }
+.tab_ve0N80:hover,
+.tab_ve0N80.tabActive_ve0N80,
+.tab_ve0N80:has(.tabActive_ve0N80) {
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.tab_ve0N80:active { box-shadow: var(--md-press) !important; }
+.tab_ve0N80.tabActive_ve0N80::after,
+.tab_ve0N80:has(.tabActive_ve0N80)::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 2px !important;
+  height: 1px !important;
+  background: var(--md-accent) !important;
+  pointer-events: none !important;
+}
+.tab_ve0N80 .closeButton_ve0N80 {
+  color: var(--md-icon) !important;
+  border-radius: var(--md-radius) !important;
+  opacity: 0 !important;
+  transition: var(--md-transition), opacity var(--md-ease) !important;
+}
+.tab_ve0N80:hover .closeButton_ve0N80 { opacity: 1 !important; }
+.tab_ve0N80 .closeButton_ve0N80:hover { color: var(--md-accent) !important; background: var(--md-surface) !important; }
+.newTabButton_lg7KTV {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
+  border-radius: var(--md-radius) !important;
+  color: var(--md-icon) !important;
+  transition: var(--md-transition) !important;
+}
+.newTabButton_lg7KTV:hover {
+  background: var(--md-surface) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+
+
 /* 7. Chat ================================================================== */
 
 /* Nachrichten: Hover mit Ausblend-Verlauf, Erwähnungen mit Kante im Akzent */
@@ -828,10 +888,10 @@ body,
   background: var(--md-bg) !important;
 }
 .container_86es0b { border-left: 1px solid var(--md-border) !important; }
+/* Gruppenköpfe wie Online und Offline: gleiche Fläche wie der Rest */
 .membersGroup_86es0b {
-  background: var(--md-group) !important;
-  border-top: 1px solid var(--md-border) !important;
-  border-bottom: 1px solid var(--md-border) !important;
+  background: transparent !important;
+  border: none !important;
   color: var(--md-text-soft) !important;
 }
 .container_J1Adu_ {
@@ -879,8 +939,9 @@ body,
   border-radius: var(--md-radius) !important;
   box-shadow: none !important;
   padding: 0 !important;
-  overflow: hidden !important;
-  animation: md-reveal 420ms cubic-bezier(.2, .8, .2, 1) both;
+  /* nur während des Aufdeckens beschneiden, sonst verschwinden Untermenüs
+   * wie die Geräteauswahl für Mikrofon und Kopfhörer */
+  animation: md-reveal 420ms cubic-bezier(.2, .8, .2, 1) backwards;
 }
 .scroller_M3qk4j { padding: 0 !important; }
 .item_M3qk4j {
@@ -919,7 +980,7 @@ body,
 .radioSelection_M3qk4j { color: var(--md-accent) !important; }
 @keyframes md-reveal {
   from { opacity: 0; clip-path: inset(0 100% 0 0); }
-  to { opacity: 1; clip-path: inset(0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
 }
 
 /* Tooltips in den Menüfarben, ohne Pfeil */
