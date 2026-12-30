@@ -1118,44 +1118,35 @@ body,
 .accountPopoutButton_g6VwXp { border-radius: var(--md-radius) !important; transition: var(--md-transition) !important; }
 /* Knöpfe im Sprachkanal-Feld wie Kamera, Bildschirm, Aktivitäten und
  * Soundboard: Kasten mit grauem Icon, bei Hover Rahmen und Icon im Akzent.
- * Discord zeichnet sie als Hauptaktion, daher gelten hier eigene Werte für
- * die Variablen der Hauptaktion. Sie stehen direkt an den Knöpfen, weil die
- * Werte am Rahmen des Felds nicht bei ihnen ankamen. */
-:is(.container_9U6LUN, .actionButtons_9U6LUN, .panels_pog62O),
-.panels_pog62O :is(button, [role="button"]),
-.panels_pog62O :is(button, [role="button"]) * {
-  --control-primary-background-default: var(--md-bg) !important;
-  --control-primary-background-hover: var(--md-surface) !important;
-  --control-primary-background-active: var(--md-bar) !important;
-  --control-primary-border-default: var(--md-border) !important;
-  --control-primary-border-hover: var(--md-accent) !important;
-  --control-primary-border-active: var(--md-accent) !important;
-  --control-primary-text-default: var(--md-icon) !important;
-  --control-primary-text-hover: var(--md-accent) !important;
-  --control-primary-text-active: var(--md-accent) !important;
-  --control-primary-icon-default: var(--md-icon) !important;
-  --control-primary-icon-hover: var(--md-accent) !important;
-  --control-primary-icon-active: var(--md-accent) !important;
-}
-.actionButtons_9U6LUN :is(button, [role="button"]) {
+ * Discord gibt ihnen zusätzlich die Klassen der Hauptaktion (lookFilled,
+ * colorBrand). Die Regeln hier sind deshalb spezifischer als Abschnitt 10.
+ * Die Icons sind Lottie-Animationen, die der Textfarbe folgen. */
+.actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN,
+.actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN.lookFilled_9OQtot.colorBrand_9OQtot {
+  background: var(--md-bg) !important;
+  border: 1px solid var(--md-border) !important;
   border-radius: var(--md-radius) !important;
+  color: var(--md-icon) !important;
   box-shadow: none !important;
   transition: var(--md-transition) !important;
 }
-.actionButtons_9U6LUN :is(button, [role="button"]):active { box-shadow: var(--md-press) !important; }
-/* ältere Form der Knöpfe */
-.actionButtons_9U6LUN .button_9U6LUN {
-  background: var(--md-bg) !important;
-  border: 1px solid var(--md-border) !important;
-  color: var(--md-icon) !important;
-}
-.actionButtons_9U6LUN .button_9U6LUN :is(.buttonIcon_9U6LUN, svg) { color: inherit !important; }
-.actionButtons_9U6LUN .button_9U6LUN:hover:not(.disabled_9U6LUN) {
+.actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN :is(.buttonContents_9U6LUN, .buttonIcon_9U6LUN, svg) { color: inherit !important; }
+.actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN.lookFilled_9OQtot.colorBrand_9OQtot:hover:not(:disabled, .disabled_9U6LUN) {
   background: var(--md-surface) !important;
   border-color: var(--md-accent) !important;
   color: var(--md-accent) !important;
 }
-.actionButtons_9U6LUN .button_9U6LUN.disabled_9U6LUN { color: var(--md-icon-disabled) !important; }
+.actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN.lookFilled_9OQtot.colorBrand_9OQtot:active:not(:disabled, .disabled_9U6LUN) { box-shadow: var(--md-press) !important; }
+/* eingeschaltet, etwa Kamera an oder Bildschirm geteilt */
+.actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN.lookFilled_9OQtot.colorBrand_9OQtot:is(.buttonActive_9U6LUN, .greyButtonActive_9U6LUN, [aria-pressed="true"]) {
+  background: var(--md-bar) !important;
+  border-color: var(--md-accent) !important;
+  color: var(--md-accent) !important;
+}
+.actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN.lookFilled_9OQtot.colorBrand_9OQtot:is(:disabled, .disabled_9U6LUN) {
+  color: var(--md-icon-disabled) !important;
+  opacity: 1 !important;
+}
 
 /* Mikrofon und Kopfhörer mit Pfeil fürs Menü: ein Kasten ohne Lücke, beide
  * teilen sich die Linie in der Mitte */
